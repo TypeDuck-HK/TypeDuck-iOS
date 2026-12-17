@@ -13,8 +13,6 @@ struct CandidateEntry {
     var jyutping: String?
     fileprivate var canonicalHonzi: String?
     fileprivate var canonicalJyutping: String?
-    fileprivate var componentsHonzi: String? // unused in UI
-    fileprivate var componentsJyutping: String? // unused in UI
     var pronLabel: String?
     var litColReading: String?
     var properties = Properties()
@@ -38,8 +36,7 @@ struct CandidateEntry {
     }
     
     private static let columns: [WritableKeyPath<Self, String?>] = [
-        \.matchInputBuffer, \.honzi, \.jyutping, \.canonicalHonzi, \.canonicalJyutping,
-        \.componentsHonzi, \.componentsJyutping, \.pronLabel, \.litColReading,
+        \.matchInputBuffer, \.honzi, \.jyutping, \.canonicalHonzi, \.canonicalJyutping, \.pronLabel, \.litColReading,
         \.properties.partOfSpeech, \.properties.register, \.properties.label, \.properties.written, \.properties.vernacular, \.properties.collocation,
         \.properties.definition.eng, \.properties.definition.hin, \.properties.definition.urd, \.properties.definition.nep, \.properties.definition.ind,
     ]

@@ -6,15 +6,7 @@
 	<dict>
 		<key>.DS_Store</key>
 		<data>
-		ZT48hzetwNgrven4Ulq5rD3Ltak=
-		</data>
-		<key>ios-arm64/.DS_Store</key>
-		<data>
-		S/JuXgZYnIAogHwOTq4AQ3kq15o=
-		</data>
-		<key>ios-arm64/Rime.framework/.DS_Store</key>
-		<data>
-		ot1ZpM7sW1hmVcBJP6xESXSTZvM=
+		EzOnzdPVLRcIrrxOpRc6WlyHXoQ=
 		</data>
 		<key>ios-arm64/Rime.framework/Headers/rime_api.h</key>
 		<data>
@@ -30,11 +22,7 @@
 		</data>
 		<key>ios-arm64/Rime.framework/Rime</key>
 		<data>
-		sHIyY36mbl3XGDM4E6AM7FSzGV8=
-		</data>
-		<key>ios-arm64_x86_64-simulator/.DS_Store</key>
-		<data>
-		uiXEc9XGaao26mw7ONP2RIQoIr4=
+		rjhwWXHe0gh/gy3sFPIqSHj8UQ4=
 		</data>
 		<key>ios-arm64_x86_64-simulator/Rime.framework/Headers/rime_api.h</key>
 		<data>
@@ -50,15 +38,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/Rime.framework/Rime</key>
 		<data>
-		YNIH2TFF7sM5ehRDzCiO8dWOF8U=
-		</data>
-		<key>macos-arm64_x86_64/.DS_Store</key>
-		<data>
-		ecainUuqHDpmHjTtyDTr61tcnfc=
-		</data>
-		<key>macos-arm64_x86_64/Rime.framework/.DS_Store</key>
-		<data>
-		w+7UTWnftjVff3zBDBsLcL8aZTg=
+		5w8oBtC7/pCbZoGSzfxoM3V7OU8=
 		</data>
 		<key>macos-arm64_x86_64/Rime.framework/Headers/rime_api.h</key>
 		<data>
@@ -74,7 +54,7 @@
 		</data>
 		<key>macos-arm64_x86_64/Rime.framework/Rime</key>
 		<data>
-		8nbwqeGK2Mggpj9BC2scTorF6NU=
+		uS81fdoIoWf8U6YBfNr2qPmn2RM=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -104,7 +84,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			EPWpc2c4tulIf5ptTtdtKYCYuIXXsr++VIQZnr3kmqM=
+			dgQ4mfxYl5ErH4ST0CS892PLOav9hKHawS8zAabzjJo=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/Rime.framework/Headers/rime_api.h</key>
@@ -132,7 +112,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			HdcXER3J58+0//M43MFUV/NZiDDNdj4b0TUhX5bc5SI=
+			Wm8lcM1h0pglos4gMU5JvFvoW2V2EMgZr79p6fN48ZU=
 			</data>
 		</dict>
 		<key>macos-arm64_x86_64/Rime.framework/Headers/rime_api.h</key>
@@ -160,7 +140,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rVM87s2uxqoc22hCgr9I2M0rfFbOoTW9NR3FgBEE4Jw=
+			6wBwwJt8GE2E/6yBr+PkJPQ6krLAH0sky2AKErVUnfs=
 			</data>
 		</dict>
 	</dict>
