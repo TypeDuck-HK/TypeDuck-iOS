@@ -671,7 +671,7 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
         case .character(".", KeyCapHints(rightHint: "/"), _): return nil // Contextual sym key in url mode
         case .character(".com", nil, _?): return "." + SessionState.main.localDomain // Contextual sym key in url mode in iPad
         case .rime(.delimiter, KeyCapHints(rightHint: ".com"), _?): return ".com" // Contextual sym key when composing in url mode in iPad
-        case .rime(.delimiter, _?, let keyCaps?): return keyCaps[safe: 1]?.character.map(String.init) // Contextual sym key when composing
+        case .rime(.delimiter, _?, let keyCaps?): return keyCaps.lazy.compactMap(\.character).first?.map(String.init) // Contextual sym key when composing
         default: return self.buttonText
         }
     }
