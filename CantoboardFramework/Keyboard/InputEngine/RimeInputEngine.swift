@@ -95,6 +95,7 @@ public enum RimeSchema: String, Codable {
 
 class RimeInputEngine: NSObject, InputEngine {
     private weak var rimeSession: RimeSession?
+    private var stateChangeCallbackToken: RimeApiListener.CallbackToken?
     private(set) var hasLoadedAllCandidates = false
     
     var schema: RimeSchema {
@@ -112,8 +113,10 @@ class RimeInputEngine: NSObject, InputEngine {
     }
     
     deinit {
-        guard let rimeSession = rimeSession else { return }
-        RimeApi.shared.close(rimeSession)
+        removeStateChangeCallback()
+        if let rimeSession {
+            RimeApi.shared.close(rimeSession)
+        }
     }
     
     func processChar(_ char: Character) -> Bool {
@@ -291,14 +294,29 @@ class RimeInputEngine: NSObject, InputEngine {
     
     func tryCreateRimeSessionIfNeeded() {
         if rimeSession == nil && RimeApi.shared.state == .succeeded {
+            removeStateChangeCallback()
             self.createRimeSession()
-        } else {
-            RimeApi.stateChangeCallbacks.append({ [weak self] rimeApi, newState in
-                guard let self = self, self.rimeSession == nil else { return true }
+        } else if rimeSession == nil && stateChangeCallbackToken == nil {
+            stateChangeCallbackToken = RimeApi.addStateChangeCallback({ [weak self] _, newState in
+                guard let self else { return true }
+                guard self.rimeSession == nil else {
+                    self.stateChangeCallbackToken = nil
+                    return true
+                }
                 self.tryCreateRimeSessionIfNeededAsyncWithRetry(delay: 1/30, retryCount: 0)
-                return newState == .succeeded || newState == .failure
+                let shouldRemove = newState == .succeeded || newState == .failure
+                if shouldRemove {
+                    self.stateChangeCallbackToken = nil
+                }
+                return shouldRemove
             })
         }
+    }
+    
+    private func removeStateChangeCallback() {
+        guard let stateChangeCallbackToken else { return }
+        RimeApi.removeStateChangeCallback(token: stateChangeCallbackToken)
+        self.stateChangeCallbackToken = nil
     }
     
     private func tryCreateRimeSessionIfNeededAsyncWithRetry(delay: Double, retryCount: Int) {
@@ -352,24 +370,6 @@ class RimeApiListener: NSObject, RimeNotificationHandler {
     
     private var stateChangeCallbacksById: [CallbackToken: StateChangeBlock] = [:]
     private let callbackLock = NSLock()
-    
-    // Legacy array access for backward compatibility
-    var stateChangeCallbacks: [StateChangeBlock] {
-        get {
-            callbackLock.lock()
-            defer { callbackLock.unlock() }
-            return Array(stateChangeCallbacksById.values)
-        }
-        set {
-            callbackLock.lock()
-            // Clear and re-add (for legacy append usage)
-            stateChangeCallbacksById.removeAll()
-            for callback in newValue {
-                stateChangeCallbacksById[UUID()] = callback
-            }
-            callbackLock.unlock()
-        }
-    }
     
     /// Add a callback and return a token that can be used to remove it later
     func addStateChangeCallback(_ callback: @escaping StateChangeBlock) -> CallbackToken {
