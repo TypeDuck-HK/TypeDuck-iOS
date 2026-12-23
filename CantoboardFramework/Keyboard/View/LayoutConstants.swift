@@ -459,6 +459,7 @@ class LayoutConstants: Copyable {
     }
 }
 
+// Automatically generated. Do not modify comments or format
 let layoutConstantsList: [IntDuplet: LayoutConstants] = [
     // iPhone 17 Air
     // Portrait:
@@ -628,7 +629,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         keyboardViewLeftRightInset: 3,
         keyboardSuperviewWidth: 844),
     
-    // iPhone 13 mini, 12 mini, 11 Pro, XS, X
+    // iPhone 13 mini, 12 mini, 11 Pro, XS, X; Display Zoom: iPhone 17 Air, 17 Pro Max, 16 Plus, 16 Pro Max, 15 Plus, 15 Pro Max, 14 Plus, 14 Pro Max, 13 Pro Max, 12 Pro Max, 11, 11 Pro Max, XR, XS Max
     // Portrait:
     IntDuplet(375, 812): PhoneLayoutConstants(
         isPortrait: true,
@@ -652,7 +653,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         keyboardViewLeftRightInset: 3,
         keyboardSuperviewWidth: 812),
     
-    // iPhone 11 Pro Max, 11, XR, XS Max
+    // iPhone 11, 11 Pro Max, XR, XS Max
     // Portrait:
     IntDuplet(414, 896): PhoneLayoutConstants(
         isPortrait: true,
@@ -700,7 +701,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         keyboardViewLeftRightInset: 2,
         keyboardSuperviewWidth: 736),
     
-    // iPhone SE (2nd-3rd gen), 8, 7, 6s, 6
+    // iPhone SE (2nd-3rd gen), 8, 7, 6s, 6; Display Zoom: iPhone 8 Plus, 7 Plus, 6s Plus, 6 Plus
     // Portrait:
     IntDuplet(375, 667): PhoneLayoutConstants(
         isPortrait: true,
@@ -715,7 +716,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
     // Landscape:
     IntDuplet(667, 375): PhoneLayoutConstants(
         isPortrait: false,
-        keyboardSize: CGSize(width: 526, height: 162+38),
+        keyboardSize: CGSize(width: 528, height: 162+38),
         buttonGapX: 6,
         systemKeyWidth: 63,
         shiftKeyWidth: 63,
@@ -724,54 +725,53 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         keyboardViewLeftRightInset: 3,
         keyboardSuperviewWidth: 667),
     
-    // iPhone SE (1st gen), 5c, 5s, 5, iPod touch (5-7th gen)
+    // iPhone SE (1st gen), 5c, 5s, 5, iPod touch (5-7th gen); Display Zoom: iPhone SE (2nd-3rd gen), 8, 7, 6s, 6
     // Portrait:
     IntDuplet(320, 568): PhoneLayoutConstants(
         isPortrait: true,
-        keyboardSize: CGSize(width: 320, height: 216+38),
+        keyboardSize: CGSize(width: 320, height: 212+42),
         buttonGapX: 6,
-        systemKeyWidth: 34,
-        shiftKeyWidth: 36,
+        systemKeyWidth: 26,
+        shiftKeyWidth: 35,
         keyHeight: 38,
-        autoCompleteBarHeight: 38,
-        keyboardViewLeftRightInset: 3,
+        autoCompleteBarHeight: 42,
+        keyboardViewLeftRightInset: 4,
         keyboardSuperviewWidth: 320),
     // Landscape:
     IntDuplet(568, 320): PhoneLayoutConstants(
         isPortrait: false,
-        keyboardSize: CGSize(width: 568, height: 162+38),
-        buttonGapX: 5,
-        systemKeyWidth: 50,
-        shiftKeyWidth: 68,
+        keyboardSize: CGSize(width: 432, height: 162+38),
+        buttonGapX: 6,
+        systemKeyWidth: 37,
+        shiftKeyWidth: 50,
         keyHeight: 32,
         autoCompleteBarHeight: 38,
-        keyboardViewLeftRightInset: 3,
+        keyboardViewLeftRightInset: 4,
         keyboardSuperviewWidth: 568),
     
-    // iPhone zoomed view
+    // Display Zoom: iPhone 17e, 16e, 17, 17 Pro, 16, 16 Pro, 15, 15 Pro, 14, 14 Pro, 13, 13 mini, 13 Pro, 12, 12 mini, 12 Pro, 11 Pro, XS, X
     // Portrait:
     IntDuplet(320, 693): PhoneLayoutConstants(
         isPortrait: true,
-        keyboardSize: CGSize(width: 320, height: 206+38),
+        keyboardSize: CGSize(width: 320, height: 216+45),
         buttonGapX: 6,
-        systemKeyWidth: 34,
+        systemKeyWidth: 33,
         shiftKeyWidth: 35,
-        keyHeight: 40,
-        autoCompleteBarHeight: 38,
-        keyboardViewLeftRightInset: 3,
+        keyHeight: 42,
+        autoCompleteBarHeight: 45,
+        keyboardViewLeftRightInset: 4,
         keyboardSuperviewWidth: 320),
     // Landscape:
-    // TODO fine tune these constants to better match system keyboard.
     IntDuplet(693, 320): PhoneLayoutConstants(
         isPortrait: false,
-        keyboardSize: CGSize(width: 543, height: 147+38),
-        buttonGapX: 5,
-        systemKeyWidth: 50,
-        shiftKeyWidth: 68,
-        keyHeight: 29,
+        keyboardSize: CGSize(width: 543, height: 143+38),
+        buttonGapX: 6,
+        systemKeyWidth: 48,
+        shiftKeyWidth: 64,
+        keyHeight: 27,
         autoCompleteBarHeight: 38,
-        keyboardViewLeftRightInset: 3,
-        keyboardSuperviewWidth: 543),
+        keyboardViewLeftRightInset: 4,
+        keyboardSuperviewWidth: 693),
     
     // iPad Pro (7-8th gen 13")
     // Portrait:
@@ -853,7 +853,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         rightShiftKeyWidth: 124,
         largeSystemKeyWidth: 121.5),
     
-    // iPad Air (6-8th gen 13"), Pro (1st-6th gen 12.9")
+    // iPad Air (6-8th gen 13"), iPad Pro (1st-6th gen 12.9")
     // Portrait:
     IntDuplet(1024, 1366): PadFull5RowsLayoutConstants(
         isPortrait: true,
@@ -920,7 +920,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         keyboardWidth: 1194,
         keyboardViewLeftRightInset: 14,
         keyboardViewBottomInset: 10,
-        keyboardSuperviewWidth: 1180,
+        keyboardSuperviewWidth: 1194,
         buttonGapX: 14,
         rowGapY: 12,
         autoCompleteBarHeight: 55,
@@ -1007,7 +1007,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         isPortrait: true,
         keyboardWidth: 744,
         buttonGapX: 12,
-        rowGapY: 8,
+        rowGapY: 9,
         returnKeyWidth: 102.5,
         rightShiftKeyWidth: 73.5,
         keyHeight: 55,
@@ -1020,10 +1020,10 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         isPortrait: false,
         keyboardWidth: 1133,
         buttonGapX: 14.5,
-        rowGapY: 11,
+        rowGapY: 12,
         returnKeyWidth: 160,
         rightShiftKeyWidth: 116.5,
-        keyHeight: 75,
+        keyHeight: 74,
         autoCompleteBarHeight: 55,
         keyboardViewLeftRightInset: 7,
         keyboardViewBottomInset: 10,
@@ -1059,7 +1059,7 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         keyboardSuperviewWidth: 1112,
         isAir: true),
     
-    // iPad (1st-6th gen 9.7"), iPad Pro (1st gen 9.7"), iPad Air (1st-2nd gen 9.7"), iPad mini (1st-5th gen 7.9")
+    // iPad (1st-6th gen 9.7"), iPad Pro (1st gen 9.7"), iPad Air (1st-2nd gen 9.7"), iPad mini (1st-5th gen 7.9"); Display Zoom: iPad Air (6-8th gen 13"), iPad Pro (1st-6th gen 12.9")
     // Portrait:
     IntDuplet(768, 1024): PadShortLayoutConstants(
         isPortrait: true,
@@ -1077,8 +1077,8 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
     IntDuplet(1024, 768): PadShortLayoutConstants(
         isPortrait: false,
         keyboardWidth: 1024,
-        buttonGapX: 12,
-        rowGapY: 9,
+        buttonGapX: 14,
+        rowGapY: 12,
         returnKeyWidth: 144,
         rightShiftKeyWidth: 105,
         keyHeight: 74,
@@ -1086,6 +1086,246 @@ let layoutConstantsList: [IntDuplet: LayoutConstants] = [
         keyboardViewLeftRightInset: 7,
         keyboardViewBottomInset: 10,
         keyboardSuperviewWidth: 1024),
+    
+    // More Space: iPad Pro (7-8th gen 13")
+    // Portrait:
+    IntDuplet(1200, 1600): PadFull5RowsLayoutConstants(
+        isPortrait: true,
+        keyboardWidth: 1200,
+        keyboardViewLeftRightInset: 3.5,
+        keyboardViewBottomInset: 4,
+        keyboardSuperviewWidth: 1200,
+        buttonGapX: 7,
+        rowGapY: 7,
+        autoCompleteBarHeight: 55,
+        keyHeight: 72,
+        topRowKeyHeight: 54,
+        tabKeyWidth: 120,
+        capLockKeyWidth: 139,
+        leftShiftKeyWidth: 180.5,
+        smallSystemKeyWidth: 110,
+        deleteKeyWidth: 120,
+        returnKeyWidth: 139,
+        rightShiftKeyWidth: 180.5,
+        largeSystemKeyWidth: 169),
+    // Landscape:
+    IntDuplet(1600, 1200): PadFull5RowsLayoutConstants(
+        isPortrait: false,
+        keyboardWidth: 1600,
+        keyboardViewLeftRightInset: 5,
+        keyboardViewBottomInset: 4,
+        keyboardSuperviewWidth: 1600,
+        buttonGapX: 10,
+        rowGapY: 9,
+        autoCompleteBarHeight: 55,
+        keyHeight: 93,
+        topRowKeyHeight: 70,
+        tabKeyWidth: 159.5,
+        capLockKeyWidth: 185,
+        leftShiftKeyWidth: 240,
+        smallSystemKeyWidth: 145.5,
+        deleteKeyWidth: 159.5,
+        returnKeyWidth: 185,
+        rightShiftKeyWidth: 240,
+        largeSystemKeyWidth: 224),
+    
+    // Display Zoom: iPad Pro (7-8th gen 13")
+    // Portrait:
+    IntDuplet(774, 1032): PadFull5RowsLayoutConstants(
+        isPortrait: true,
+        keyboardWidth: 774,
+        keyboardViewLeftRightInset: 3.5,
+        keyboardViewBottomInset: 4,
+        keyboardSuperviewWidth: 774,
+        buttonGapX: 7,
+        rowGapY: 7,
+        autoCompleteBarHeight: 55,
+        keyHeight: 61,
+        topRowKeyHeight: 45.5,
+        tabKeyWidth: 75,
+        capLockKeyWidth: 87,
+        leftShiftKeyWidth: 114,
+        smallSystemKeyWidth: 93.5,
+        deleteKeyWidth: 75,
+        returnKeyWidth: 87,
+        rightShiftKeyWidth: 114,
+        largeSystemKeyWidth: 144.5),
+    // Landscape:
+    IntDuplet(1032, 774): PadFull5RowsLayoutConstants(
+        isPortrait: false,
+        keyboardWidth: 1032,
+        keyboardViewLeftRightInset: 5,
+        keyboardViewBottomInset: 4,
+        keyboardSuperviewWidth: 1032,
+        buttonGapX: 10,
+        rowGapY: 9,
+        autoCompleteBarHeight: 55,
+        keyHeight: 79,
+        topRowKeyHeight: 59,
+        tabKeyWidth: 99.5,
+        capLockKeyWidth: 115.5,
+        leftShiftKeyWidth: 151,
+        smallSystemKeyWidth: 124,
+        deleteKeyWidth: 99.5,
+        returnKeyWidth: 115.5,
+        rightShiftKeyWidth: 151,
+        largeSystemKeyWidth: 191.5),
+    
+    // More Space: iPad Air (6-8th gen 13"), iPad Pro (3rd-6th gen 12.9")
+    // Portrait:
+    IntDuplet(1192, 1590): PadFull5RowsLayoutConstants(
+        isPortrait: true,
+        keyboardWidth: 1192,
+        keyboardViewLeftRightInset: 3.5,
+        keyboardViewBottomInset: 5,
+        keyboardSuperviewWidth: 1192,
+        buttonGapX: 7,
+        rowGapY: 7,
+        autoCompleteBarHeight: 55,
+        keyHeight: 72,
+        topRowKeyHeight: 54,
+        tabKeyWidth: 119.5,
+        capLockKeyWidth: 138,
+        leftShiftKeyWidth: 179,
+        smallSystemKeyWidth: 110,
+        deleteKeyWidth: 119,
+        returnKeyWidth: 138,
+        rightShiftKeyWidth: 179,
+        largeSystemKeyWidth: 169.5),
+    // Landscape:
+    IntDuplet(1590, 1192): PadFull5RowsLayoutConstants(
+        isPortrait: false,
+        keyboardWidth: 1590,
+        keyboardViewLeftRightInset: 5,
+        keyboardViewBottomInset: 4,
+        keyboardSuperviewWidth: 1590,
+        buttonGapX: 10,
+        rowGapY: 9,
+        autoCompleteBarHeight: 55,
+        keyHeight: 93.5,
+        topRowKeyHeight: 70,
+        tabKeyWidth: 158.5,
+        capLockKeyWidth: 183.5,
+        leftShiftKeyWidth: 238,
+        smallSystemKeyWidth: 146,
+        deleteKeyWidth: 158.5,
+        returnKeyWidth: 183.5,
+        rightShiftKeyWidth: 238,
+        largeSystemKeyWidth: 224.5),
+    
+    // More Space: iPad Air (5th gen 10.9", 6-8th gen 11")
+    // Portrait:
+    IntDuplet(954, 1373): PadFull4RowsLayoutConstants(
+        isPortrait: true,
+        keyboardWidth: 954,
+        keyboardViewLeftRightInset: 9,
+        keyboardViewBottomInset: 8,
+        keyboardSuperviewWidth: 954,
+        buttonGapX: 10,
+        rowGapY: 9,
+        autoCompleteBarHeight: 55,
+        keyHeight: 66,
+        tabDeleteKeyWidth: 84.5,
+        capLockKeyWidth: 107.5,
+        leftShiftKeyWidth: 141.5,
+        smallSystemKeyWidth: 71,
+        returnKeyWidth: 137.5,
+        rightShiftKeyWidth: 103.5,
+        largeSystemKeyWidth: 105),
+    // Landscape:
+    IntDuplet(1373, 954): PadFull4RowsLayoutConstants(
+        isPortrait: false,
+        keyboardWidth: 1373,
+        keyboardViewLeftRightInset: 15,
+        keyboardViewBottomInset: 11,
+        keyboardSuperviewWidth: 1373,
+        buttonGapX: 14,
+        rowGapY: 12,
+        autoCompleteBarHeight: 55,
+        keyHeight: 87.5,
+        tabDeleteKeyWidth: 121.5,
+        capLockKeyWidth: 154.5,
+        leftShiftKeyWidth: 203,
+        smallSystemKeyWidth: 97,
+        returnKeyWidth: 197.5,
+        rightShiftKeyWidth: 149,
+        largeSystemKeyWidth: 144),
+    
+    // More Space: iPad Pro (7-8th gen 11")
+    // Portrait:
+    IntDuplet(970, 1408): PadFull4RowsLayoutConstants(
+        isPortrait: true,
+        keyboardWidth: 970,
+        keyboardViewLeftRightInset: 9,
+        keyboardViewBottomInset: 8,
+        keyboardSuperviewWidth: 970,
+        buttonGapX: 10,
+        rowGapY: 9,
+        autoCompleteBarHeight: 55,
+        keyHeight: 66,
+        tabDeleteKeyWidth: 86,
+        capLockKeyWidth: 109.5,
+        leftShiftKeyWidth: 144,
+        smallSystemKeyWidth: 71,
+        returnKeyWidth: 140,
+        rightShiftKeyWidth: 105.5,
+        largeSystemKeyWidth: 105),
+    // Landscape:
+    IntDuplet(1408, 970): PadFull4RowsLayoutConstants(
+        isPortrait: false,
+        keyboardWidth: 1408,
+        keyboardViewLeftRightInset: 15,
+        keyboardViewBottomInset: 11,
+        keyboardSuperviewWidth: 1408,
+        buttonGapX: 14,
+        rowGapY: 12,
+        autoCompleteBarHeight: 55,
+        keyHeight: 87.5,
+        tabDeleteKeyWidth: 125,
+        capLockKeyWidth: 158.5,
+        leftShiftKeyWidth: 208.5,
+        smallSystemKeyWidth: 97,
+        returnKeyWidth: 203,
+        rightShiftKeyWidth: 153,
+        largeSystemKeyWidth: 144),
+    
+    // More Space: iPad Pro (3rd-6th gen 11")
+    // Portrait:
+    IntDuplet(970, 1389): PadFull4RowsLayoutConstants(
+        isPortrait: true,
+        keyboardWidth: 970,
+        keyboardViewLeftRightInset: 9,
+        keyboardViewBottomInset: 8,
+        keyboardSuperviewWidth: 970,
+        buttonGapX: 10,
+        rowGapY: 9,
+        autoCompleteBarHeight: 55,
+        keyHeight: 66,
+        tabDeleteKeyWidth: 86,
+        capLockKeyWidth: 109.5,
+        leftShiftKeyWidth: 144,
+        smallSystemKeyWidth: 71,
+        returnKeyWidth: 140,
+        rightShiftKeyWidth: 105.5,
+        largeSystemKeyWidth: 105),
+    // Landscape:
+    IntDuplet(1389, 970): PadFull4RowsLayoutConstants(
+        isPortrait: false,
+        keyboardWidth: 1389,
+        keyboardViewLeftRightInset: 15,
+        keyboardViewBottomInset: 11,
+        keyboardSuperviewWidth: 1389,
+        buttonGapX: 14,
+        rowGapY: 12,
+        autoCompleteBarHeight: 55,
+        keyHeight: 87.5,
+        tabDeleteKeyWidth: 123.5,
+        capLockKeyWidth: 156.5,
+        leftShiftKeyWidth: 205.5,
+        smallSystemKeyWidth: 97,
+        returnKeyWidth: 200,
+        rightShiftKeyWidth: 151,
+        largeSystemKeyWidth: 144),
     
     // iPad floating mode
     IntDuplet(320, 254): PhoneLayoutConstants(

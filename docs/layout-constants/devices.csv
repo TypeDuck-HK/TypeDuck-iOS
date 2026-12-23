@@ -1,0 +1,96 @@
+model,size,scale,diagonal_in,display_zoom,more_space
+iPhone 17e,390x844,3,6.1,320x693,
+"iPad Air (8th gen 13"")",1024x1366,2,13,768x1024,1192x1590
+"iPad Air (8th gen 11"")",820x1180,2,11,,954x1373
+"iPad Pro (8th gen 13"")",1032x1376,2,13,774x1032,1200x1600
+"iPad Pro (8th gen 11"")",834x1210,2,11,,970x1408
+iPhone 17 Pro Max,440x956,3,6.9,375x812,
+iPhone 17 Pro,402x874,3,6.3,320x693,
+iPhone 17 Air,420x912,3,6.5,375x812,
+iPhone 17,402x874,3,6.3,320x693,
+"iPad Air (7th gen 13"")",1024x1366,2,13,768x1024,1192x1590
+"iPad Air (7th gen 11"")",820x1180,2,11,,954x1373
+iPad 11th gen,820x1180,2,11,,
+iPhone 16e,390x844,3,6.1,320x693,
+iPad Mini (7th gen),744x1133,2,8.3,,
+iPhone 16 Pro Max,440x956,3,6.9,375x812,
+iPhone 16 Pro,402x874,3,6.3,320x693,
+iPhone 16 Plus,430x932,3,6.7,375x812,
+iPhone 16,393x852,3,6.1,320x693,
+"iPad Pro (7th gen 13"")",1032x1376,2,13,774x1032,1200x1600
+"iPad Pro (7th gen 11"")",834x1210,2,11,,970x1408
+"iPad Air (6th gen 13"")",1024x1366,2,13,768x1024,1192x1590
+"iPad Air (6th gen 11"")",820x1180,2,11,,954x1373
+iPhone 15 Pro Max,430x932,3,6.7,375x812,
+iPhone 15 Pro,393x852,3,6.1,320x693,
+iPhone 15 Plus,430x932,3,6.7,375x812,
+iPhone 15,393x852,3,6.1,320x693,
+"iPad Pro (6th gen 12.9"")",1024x1366,2,12.9,768x1024,1192x1590
+"iPad Pro (6th gen 11"")",834x1194,2,11,,970x1389
+iPad 10th gen,820x1180,2,10.9,,
+iPhone 14 Plus,428x926,3,6.7,375x812,
+iPhone 14 Pro Max,430x932,3,6.7,375x812,
+iPhone 14 Pro,393x852,3,6.1,320x693,
+iPhone 14,390x844,3,6.1,320x693,
+iPhone SE 3rd gen,375x667,2,4.7,320x568,
+iPad Air (5th gen),820x1180,2,10.9,,954x1373
+iPad Mini (6th gen),744x1133,2,8.3,,
+iPhone 13,390x844,3,6.06,320x693,
+iPhone 13 mini,375x812,3,5.42,320x693,
+iPhone 13 Pro Max,428x926,3,6.68,375x812,
+iPhone 13 Pro,390x844,3,6.06,320x693,
+iPad 9th gen,810x1080,2,10.2,,
+"iPad Pro (5th gen 12.9"")",1024x1366,2,12.9,768x1024,1192x1590
+"iPad Pro (5th gen 11"")",834x1194,2,11,,970x1389
+iPad Air (4th gen),820x1180,2,10.9,,
+iPhone 12,390x844,3,6.06,320x693,
+iPhone 12 mini,375x812,3,5.42,320x693,
+iPhone 12 Pro Max,428x926,3,6.68,375x812,
+iPhone 12 Pro,390x844,3,6.06,320x693,
+iPad 8th gen,810x1080,2,10.2,,
+iPhone SE 2nd gen,375x667,2,4.7,320x568,
+"iPad Pro (4th gen 12.9"")",1024x1366,2,12.9,768x1024,1192x1590
+"iPad Pro (4th gen 11"")",834x1194,2,11,,970x1389
+iPad 7th gen,810x1080,2,10.2,,
+iPhone 11 Pro Max,414x896,3,6.46,375x812,
+iPhone 11 Pro,375x812,3,5.85,320x693,
+iPhone 11,414x896,2,6.1,375x812,
+iPod touch 7th gen,320x568,2,4,,
+iPad Mini (5th gen),768x1024,2,7.9,,
+iPad Air (3rd gen),834x1112,2,10.5,,
+"iPad Pro (3rd gen 12.9"")",1024x1366,2,12.9,768x1024,1192x1590
+"iPad Pro (3rd gen 11"")",834x1194,2,11,,970x1389
+iPhone XR,414x896,2,6.06,375x812,
+iPhone XS Max,414x896,3,6.46,375x812,
+iPhone XS,375x812,3,5.85,320x693,
+iPad 6th gen,768x1024,2,9.7,,
+iPhone X,375x812,3,5.85,320x693,
+iPhone 8 Plus,414x736,3,5.5,375x667,
+iPhone 8,375x667,2,4.7,320x568,
+"iPad Pro (2nd gen 12.9"")",1024x1366,2,12.9,768x1024,
+"iPad Pro (2nd gen 10.5"")",834x1112,2,10.5,,
+iPad 5th gen,768x1024,2,9.7,,
+iPhone 7 Plus,414x736,3,5.5,375x667,
+iPhone 7,375x667,2,4.7,320x568,
+iPhone SE 1st gen,320x568,2,4,,
+iPad Pro (1st gen 9.7”),768x1024,2,9.7,,
+"iPad Pro (1st gen 12.9"")",1024x1366,2,12.9,768x1024,
+iPhone 6s Plus,414x736,3,5.5,375x667,
+iPhone 6s,375x667,2,4.7,320x568,
+iPad mini 4,768x1024,2,7.9,,
+iPod touch 6th gen,320x568,2,4,,
+iPad Air 2,768x1024,2,9.7,,
+iPad mini 3,768x1024,2,7.9,,
+iPhone 6 Plus,414x736,3,5.5,375x667,
+iPhone 6,375x667,2,4.7,320x568,
+iPad mini 2,768x1024,2,7.9,,
+iPad Air,768x1024,2,9.7,,
+iPhone 5C,320x568,2,4,,
+iPhone 5S,320x568,2,4,,
+iPad 4th gen,768x1024,2,9.7,,
+iPad mini,768x1024,1,7.9,,
+iPod touch 5th gen,320x568,2,4,,
+iPhone 5,320x568,2,4,,
+iPad 3rd gen,768x1024,2,9.7,,
+iPad 2,768x1024,1,9.7,,
+iPad 1st gen,768x1024,1,9.7,,
