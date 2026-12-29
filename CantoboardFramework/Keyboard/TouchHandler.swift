@@ -262,9 +262,9 @@ class TouchHandler {
                 }
             case .shift(.capsLocked), .keyboardType(.alphabetic), .keyboardType(.numeric), .keyboardType(.symbolic), .keyboardType(.numSymbolic): ()
             default:
-                // In the initial-final layout, end all current initial, final or tone key touches and sort them in this order for combo input.
-                if chosenKey.selectedKeyCap.isJyutpingInitialOrFinalOrTone {
-                    endAllJyutpingInitialFinalTouches()
+                // In the initial-final or onset-nucleus-coda layout, end all current initial, final, nucleus, coda or tone key touches and sort them in the correct order for combo input.
+                if chosenKey.selectedKeyCap.isJyutpingSegment {
+                    endAllJyutpingSegmentationalTouches()
                     inputMode = .typing
                     return
                 }
@@ -297,15 +297,16 @@ class TouchHandler {
         }
     }
     
-    private func endAllJyutpingInitialFinalTouches() {
+    private func endAllJyutpingSegmentationalTouches() {
         SpeechProvider.queueAndSpeak {
             touchQueue
                 .compactMap { touch in touches[touch].map { (touch, $0.activeKeyView) } }
-                .filter { $0.1.selectedKeyCap.isJyutpingInitialOrFinalOrTone }
+                .filter { $0.1.selectedKeyCap.isJyutpingSegment }
                 .sorted(by: { a, b in
-                    switch (a.1.selectedKeyCap.toJyutpingInitialFinalKeyCapType,
-                            b.1.selectedKeyCap.toJyutpingInitialFinalKeyCapType) {
+                    switch (a.1.selectedKeyCap.toJyutpingSegmentationalKeyCapType,
+                            b.1.selectedKeyCap.toJyutpingSegmentationalKeyCapType) {
                     case (.initial, .final), (.initial, .tone), (.final, .tone): return true
+                    case (.initial, .nucleus), (.initial, .coda), (.nucleus, .coda), (.nucleus, .tone), (.coda, .tone): return true
                     default: return false
                     }
                 })

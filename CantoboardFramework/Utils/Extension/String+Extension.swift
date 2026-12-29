@@ -77,6 +77,24 @@ extension String {
         }
     }
     
+    // Returns the start of the previous unit in a raw segmentational input text.
+    // A 0 signifies the end of a nucleus, coda or final. Jumps to the start of it, signified by 7, 8 or 9 respectively.
+    func segmentIndex(before currentIndex: Index) -> Index? {
+        guard currentIndex > startIndex else { return nil }
+        let prevIndex = index(before: currentIndex)
+        return self[prevIndex] == "0" ? prefix(upTo: prevIndex).lastIndex(where: { "7"..."9" ~= $0 }) : prevIndex
+    }
+    
+    // Returns the start of the next unit in a raw segmentational input text.
+    // A 7, 8 or 9 signifies the start of a nucleus, coda or final respectively. Skips past the end of it, signified by 0.
+    func segmentIndex(after currentIndex: Index) -> Index? {
+        guard currentIndex < endIndex else { return nil }
+        if "7"..."9" ~= self[currentIndex], let closeIndex = suffix(from: currentIndex).firstIndex(of: "0") {
+            return index(after: closeIndex)
+        }
+        return index(after: currentIndex)
+    }
+    
     static func attributed(withLocale locale: String, withFont font: UIFont? = nil, withForegroundColor foregroundColor: UIColor? = nil, withParagraphStyle paragraphStyle: NSMutableParagraphStyle? = nil) -> [NSAttributedString.Key : Any] {
         var attributes: [NSAttributedString.Key : Any] = [:]
         attributes[NSAttributedString.Key(kCTLanguageAttributeName as String)] = locale
@@ -111,6 +129,11 @@ extension String {
     
     var toHKAttributedString: NSAttributedString {
         toHKAttributedString()
+    }
+    
+    func index(at: Int) -> Index? {
+        guard 0 <= at && at <= count else { return nil }
+        return index(startIndex, offsetBy: at)
     }
     
     func char(at: Int) -> Character? {

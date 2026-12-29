@@ -22,7 +22,13 @@
 "KeyRoute" = "Route";
 "KeyReturn" = "Return";
 
-"WildcardHint" = "Enter a final after ＊";
+"noCandidateHint.initialMissing" = "No matches – initial missing?";
+"noCandidateHint.onsetMissing" = "No matches – onset missing?";
+"noCandidateHint.nucleusMissing" = "No matches – nucleus missing?";
+"noCandidateHint.codaMissing" = "No matches – coda missing?";
+"noCandidateHint.wildcardFinalMissing" = "Enter a final after ＊";
+"noCandidateHint.wildcardNucleusMissing" = "Enter a nucleus after ＊";
+"noCandidateHint.underspecification" = "Specify at least one part";
 
 "Alert.VoiceFeaturesUnavailable.Title" = "Voice Features Unavailable";
 "Alert.VoiceFeaturesUnavailable.Message" = "Due to system limitations, “Allow Full Access” must be enabled in Settings for voice features to function.";

@@ -31,7 +31,13 @@ class LocalizedStrings {
     static var keyTitleRoute: String { localizedString("KeyRoute") }
     static var keyTitleReturn: String { localizedString("KeyReturn") }
     
-    static var wildcardHint: String { localizedString("WildcardHint") }
+    static var noCandidateHint_initialMissing: String { localizedString("noCandidateHint.initialMissing") }
+    static var noCandidateHint_onsetMissing: String { localizedString("noCandidateHint.onsetMissing") }
+    static var noCandidateHint_nucleusMissing: String { localizedString("noCandidateHint.nucleusMissing") }
+    static var noCandidateHint_codaMissing: String { localizedString("noCandidateHint.codaMissing") }
+    static var noCandidateHint_wildcardFinalMissing: String { localizedString("noCandidateHint.wildcardFinalMissing") }
+    static var noCandidateHint_wildcardNucleusMissing: String { localizedString("noCandidateHint.wildcardNucleusMissing") }
+    static var noCandidateHint_underspecification: String { localizedString("noCandidateHint.underspecification") }
     
     static var alert_VoiceFeaturesUnavailable_Title: String { localizedString("Alert.VoiceFeaturesUnavailable.Title") }
     static var alert_VoiceFeaturesUnavailable_Message: String { localizedString("Alert.VoiceFeaturesUnavailable.Message") }

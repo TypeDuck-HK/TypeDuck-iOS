@@ -281,11 +281,11 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         
         if self is KeypadButton {
             switch keyCap {
-            case .jyutPingInitialFinal:
+            case .jyutPingSegmentational:
                 contentEdgeInsets = .zero
                 titleEdgeInsets = .zero
-                layer.cornerRadius = layoutConstants.ref.initialFinalLayoutButtonGap
-                titleLabelFontSize = KeyHintLayer.fontSizePerHeight * layoutConstants.ref.initialFinalLayoutTextHeight
+                layer.cornerRadius = layoutConstants.ref.segmentationalLayoutButtonGap
+                titleLabelFontSize = KeyHintLayer.fontSizePerHeight * layoutConstants.ref.segmentationalLayoutTextHeight
                 titleLabel?.font = .systemFont(ofSize: titleLabelFontSize)
             case .character, .stroke:
                 titleLabelFontSize = Self.keypadButtonFontSize * orientationalFontRatio
@@ -361,7 +361,7 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         
         if let keyHintLayer = rightKeyHintLayer {
             keyHintLayer.isHidden = popupView != nil
-            if case .jyutPingInitialFinal = keyCap {
+            if case .jyutPingSegmentational = keyCap {
                 layout(textLayer: keyHintLayer, atTopRightCornerWithInsets: KeyHintLayer.hintInsets, heightRatio: 0.5)
             } else {
                 layout(textLayer: keyHintLayer, atTopRightCornerWithInsets: KeyHintLayer.hintInsets)

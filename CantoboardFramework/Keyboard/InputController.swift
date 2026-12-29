@@ -162,7 +162,7 @@ struct KeyboardState: Equatable {
             mainSchema = Settings.cached.cangjieVersion.toRimeCJSchema
         } else if mainSchema == .quick3 || mainSchema == .quick5 {
             mainSchema = Settings.cached.cangjieVersion.toRimeQuickSchema
-        } else if mainSchema == .jyutping || mainSchema == .jyutping10keys || mainSchema == .jyutpingInitialFinal {
+        } else if mainSchema.isJyutpingFamily {
             mainSchema = Settings.cached.cantoneseKeyboardLayout.toRimeSchema
         }
         
@@ -425,24 +425,13 @@ class InputController: NSObject {
         
         switch action {
         case .moveCursorForward, .moveCursorBackward:
-            if state.activeSchema == .jyutpingInitialFinal, let rimeRawInput = inputEngine.rimeRawInput {
-                // raw input does not contain whitespaces
-                if action == .moveCursorForward, rimeRawInput.caretIndex < rimeRawInput.text.count {
-                    let currentIndex = rimeRawInput.text.index(rimeRawInput.text.startIndex, offsetBy: rimeRawInput.caretIndex)
-                    if rimeRawInput.text[currentIndex] == "9", let endIndex = rimeRawInput.text.suffix(from: currentIndex).firstIndex(of: "0") {
-                        let indexAfterEndIndex = rimeRawInput.text.index(after: endIndex)
-                        moveCursor(offset: rimeRawInput.text.distance(from: currentIndex, to: indexAfterEndIndex))
-                        break
-                    }
-                }
-                if action == .moveCursorBackward, rimeRawInput.caretIndex > 0 {
-                    let prevIndex = rimeRawInput.text.index(rimeRawInput.text.startIndex, offsetBy: rimeRawInput.caretIndex - 1)
-                    if rimeRawInput.text[prevIndex] == "0", let startIndex = rimeRawInput.text.prefix(upTo: prevIndex).lastIndex(of: "9") {
-                        let indexBeforeStartIndex = rimeRawInput.text.index(before: startIndex)
-                        moveCursor(offset: rimeRawInput.text.distance(from: prevIndex, to: indexBeforeStartIndex))
-                        break
-                    }
-                }
+            if state.activeSchema.isSegmentational,
+               let rimeRawInput = inputEngine.rimeRawInput,
+               let currentIndex = rimeRawInput.text.index(at: rimeRawInput.caretIndex),
+               let newIndex = action == .moveCursorForward ?
+                rimeRawInput.text.segmentIndex(after: currentIndex) :
+                rimeRawInput.text.segmentIndex(before: currentIndex) {
+                moveCursor(offset: rimeRawInput.text.distance(from: currentIndex, to: newIndex))
             }
             moveCursor(offset: action == .moveCursorBackward ? -1 : 1)
         case .character(let c):
@@ -466,7 +455,7 @@ class InputController: NSObject {
                 state.keyboardType = .alphabetic(.lowercased)
                 state.lastKeyboardTypeChangeFromAutoCap = false
             }
-        case .initialFinalTone(let chars):
+        case .segmentational(let chars):
             if !isComposing && shouldApplyChromeSearchBarHack {
                 textDocumentProxy.insertText("")
             }
@@ -478,7 +467,7 @@ class InputController: NSObject {
                 i += 1
             }
             if i < chars.count {
-                let composition = Composition(text: chars, caretIndex: i).transformForInitialFinalSchema()
+                let composition = Composition(text: chars, caretIndex: i).transformForSegmentationalSchema()
                 let remainingChars = String(composition.text.suffix(from: composition.text.index(composition.text.startIndex, offsetBy: composition.caretIndex)))
                 if !insertComposingText(appendBy: remainingChars) {
                     insertText(remainingChars)
@@ -536,14 +525,14 @@ class InputController: NSObject {
                         }
                         updateComposition()
                         return
-                    } else if action == .backspace && state.activeSchema == .jyutpingInitialFinal {
-                        // Remove the whole final (rhyme), which is enclosed between 9 and 0.
+                    } else if action == .backspace && state.activeSchema.isSegmentational {
+                        // Remove the whole nucleus, coda or final, which starts with a 7, 8 or 9 respectively, and ends with a 0.
                         guard let rimeRawInput = inputEngine.rimeRawInput else { return }
                         let charToBeDeleted = rimeRawInput.text.char(at: rimeRawInput.caretIndex - 1)
                         if charToBeDeleted == "0" {
                             while inputEngine.processBackspace(), let rimeRawInput = inputEngine.rimeRawInput {
-                                let nextCharToBeDeleted = rimeRawInput.text.char(at: rimeRawInput.caretIndex - 1)
-                                if nextCharToBeDeleted == "9" {
+                                if let nextCharToBeDeleted = rimeRawInput.text.char(at: rimeRawInput.caretIndex - 1),
+                                   "7"..."9" ~= nextCharToBeDeleted {
                                     _ = inputEngine.processBackspace()
                                     break
                                 }
@@ -894,8 +883,8 @@ class InputController: NSObject {
             return
         }
         
-        if state.activeSchema == .jyutpingInitialFinal && state.inputMode != .english {
-            let composition = inputEngine.composition?.transformForInitialFinalSchema(insertSpaces: true)
+        if state.activeSchema.isSegmentational && state.inputMode != .english {
+            let composition = inputEngine.composition?.transformForSegmentationalSchema(insertSpaces: true)
             updateComposition(composition)
             keyboardViewController?.compositionLabelView?.composition = composition
             return
@@ -950,9 +939,9 @@ class InputController: NSObject {
                 let selectedInput = rimeCompositionText.prefix(rimeCompositionText.count - inputRemaining.count)
                 let bestCandidate = inputEngine.getRimeCandidate(0) ?? ""
                 composingText = selectedInput + bestCandidate
-            } else if inputEngine.rimeSchema == .jyutpingInitialFinal && state.inputMode != .english {
+            } else if inputEngine.rimeSchema.isSegmentational && state.inputMode != .english {
                 guard let composition = inputEngine.composition else { return false }
-                composingText = composition.transformForInitialFinalSchema().text.filter({ $0 != " " })
+                composingText = composition.transformForSegmentationalSchema().text.filter({ $0 != " " })
             } else if inputEngine.rimeSchema == .stroke && state.inputMode != .english {
                 let hasCandidate = inputEngine.isComposing && candidateOrganizer.getCandidateCount(section: 0) > 0
                 
@@ -1144,11 +1133,12 @@ extension InputController: KeyboardViewDelegate {
 }
 
 extension Composition {
-    fileprivate func transformForInitialFinalSchema(insertSpaces: Bool = false) -> Composition {
+    fileprivate func transformForSegmentationalSchema(insertSpaces: Bool = false) -> Composition {
         var newText = ""
         var newCaretIndex = caretIndex
         var currentIndex = 0
-        var inFinal = false
+        var inEnclosedUnit = false
+        var isNucleus = false
         
         var charIterator = PeekableIterator(text.makeIterator())
         while let char = charIterator.next() {
@@ -1170,13 +1160,14 @@ extension Composition {
                 }
             case "X":
                 newText.append("*")
-            case "9":
-                inFinal = true
+            case "7", "8", "9":
+                inEnclosedUnit = true
+                isNucleus = char == "7"
                 if currentIndex < caretIndex {
                     newCaretIndex -= 1
                 }
             case "0":
-                inFinal = false
+                inEnclosedUnit = false
                 if currentIndex < caretIndex {
                     newCaretIndex -= 1
                 }
@@ -1185,11 +1176,18 @@ extension Composition {
             }
             // TODO s(m)s 算唔算, s(ng)c 食午餐 (becomes `sm s` and `sng c` when caret moves); h(ng) 下午 (always interpreted as hng 哼)
             // ' separator / zero initial for h'aa 係啊 ?
-            if insertSpaces, !inFinal, char.isEnglishLetterOrDigit, // exclude spaces and Chinese characters
+            if insertSpaces, !inEnclosedUnit, char.isEnglishLetterOrDigit, // exclude spaces and Chinese characters
                let nextChar = charIterator.peek(), nextChar != " ",
-               char == "0" ? !("1"..."6" ~= nextChar) : // spaces should not be inserted between final and tone
-                    "1"..."6" ~= char ? true :          // spaces should always be inserted after tone
-                    !("1"..."9" ~= nextChar) {          // spaces should not be inserted between initial and final, as well as between initial and tone
+               // Computes when should a space be inserted.
+               // "0": signifies the end of a nucleus, coda or final.
+               //      When it is a nucleus: Spaces should not be inserted if the next unit is coda (8) or tone (1...6)
+               //      When it is a final or coda: Spaces should not be inserted if the next unit is tone (1...6)
+               // "1...6": never. Tone always signifies the end of a syllable, so a space should always be inserted after it.
+               // "7", "8", "9": signifies the start of a nucleus, coda or final respectively. Unreachable due to `!inEnclosedUnit`.
+               // Letters outside an enclosed unit: must be an initial. Spaces should not be inserted if the next unit is nucleus (7), coda (8), final (9) or tone (1...6).
+               char == "0" ? !(isNucleus && nextChar == "8" || "1"..."6" ~= nextChar) :
+                    "1"..."6" ~= char ? true :
+                    !("1"..."9" ~= nextChar) {
                 newText.append(" ")
                 if currentIndex < caretIndex - 1 { // caret should be placed before the space, thus - 1
                     newCaretIndex += 1

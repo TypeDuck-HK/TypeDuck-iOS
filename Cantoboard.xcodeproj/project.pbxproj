@@ -23,6 +23,8 @@
 		142AA60E274CB73F00D7EE39 /* DescriptionPresentationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 142AA60D274CB73F00D7EE39 /* DescriptionPresentationController.swift */; };
 		142E66152A02D33B00CCD043 /* SidedStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 142E66142A02D33B00CCD043 /* SidedStackView.swift */; };
 		143F03E629EF9BDA00E604FC /* LanguageTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 143F03E529EF9BDA00E604FC /* LanguageTableViewCell.swift */; };
+		1455B61D30E3AC4B005998E6 /* InitialFinalKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1455B61C30E3AC40005998E6 /* InitialFinalKeyboardView.swift */; };
+		1455B62330E3B98F005998E6 /* OnsetNucleusCodaKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1455B62230E3B98F005998E6 /* OnsetNucleusCodaKeyboardView.swift */; };
 		145F6AEE2AF8296A0088C599 /* CandidateInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 145F6AED2AF8296A0088C599 /* CandidateInfo.swift */; };
 		14656F952B0529B900E25AFF /* Rime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 14656F922B0529B900E25AFF /* Rime.xcframework */; };
 		14656F962B0529C500E25AFF /* Rime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 14656F922B0529B900E25AFF /* Rime.xcframework */; };
@@ -36,7 +38,7 @@
 		147693102B53F18A001C182A /* OptionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1476930F2B53F18A001C182A /* OptionTableViewCell.swift */; };
 		147693182B55F6E1001C182A /* PronunciationLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 147693172B55F6E1001C182A /* PronunciationLabel.swift */; };
 		14A430322B34A47A005549F5 /* AboutTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A430312B34A47A005549F5 /* AboutTableViewCell.swift */; };
-		14A88CAF2D6623B300957CDB /* InitialFinalKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A88CAE2D6623B300957CDB /* InitialFinalKeyboardView.swift */; };
+		14A88CAF2D6623B300957CDB /* SegmentationalKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A88CAE2D6623B300957CDB /* SegmentationalKeyboardView.swift */; };
 		14B5A7D32D97CAC600024AE1 /* UIApplication+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B5A7D22D97CAC000024AE1 /* UIApplication+Extension.swift */; };
 		14B9E1392742EC2B007E8679 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B9E1382742EC2A007E8679 /* OnboardingViewController.swift */; };
 		14BD07D629F9D18400DB8865 /* DictionaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14BD07D529F9D18400DB8865 /* DictionaryView.swift */; };
@@ -356,6 +358,8 @@
 		142AA60D274CB73F00D7EE39 /* DescriptionPresentationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DescriptionPresentationController.swift; sourceTree = "<group>"; };
 		142E66142A02D33B00CCD043 /* SidedStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidedStackView.swift; sourceTree = "<group>"; };
 		143F03E529EF9BDA00E604FC /* LanguageTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageTableViewCell.swift; sourceTree = "<group>"; };
+		1455B61C30E3AC40005998E6 /* InitialFinalKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialFinalKeyboardView.swift; sourceTree = "<group>"; };
+		1455B62230E3B98F005998E6 /* OnsetNucleusCodaKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnsetNucleusCodaKeyboardView.swift; sourceTree = "<group>"; };
 		145F6AED2AF8296A0088C599 /* CandidateInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandidateInfo.swift; sourceTree = "<group>"; };
 		14656F922B0529B900E25AFF /* Rime.xcframework */ = {isa = PBXFileReference; expectedSignature = "AppleDeveloperProgram:MHSSG9ANTN:Ching Kit Kwan"; lastKnownFileType = wrapper.xcframework; name = Rime.xcframework; path = RimeFramework/Rime.xcframework; sourceTree = "<group>"; };
 		146EB3CD29FC627B006A40C6 /* UILabel+Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UILabel+Extension.swift"; sourceTree = "<group>"; };
@@ -366,7 +370,7 @@
 		1476930F2B53F18A001C182A /* OptionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionTableViewCell.swift; sourceTree = "<group>"; };
 		147693172B55F6E1001C182A /* PronunciationLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationLabel.swift; sourceTree = "<group>"; };
 		14A430312B34A47A005549F5 /* AboutTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutTableViewCell.swift; sourceTree = "<group>"; };
-		14A88CAE2D6623B300957CDB /* InitialFinalKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialFinalKeyboardView.swift; sourceTree = "<group>"; };
+		14A88CAE2D6623B300957CDB /* SegmentationalKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentationalKeyboardView.swift; sourceTree = "<group>"; };
 		14B5A7D22D97CAC000024AE1 /* UIApplication+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+Extension.swift"; sourceTree = "<group>"; };
 		14B9E1382742EC2A007E8679 /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		14BD07D529F9D18400DB8865 /* DictionaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryView.swift; sourceTree = "<group>"; };
@@ -634,12 +638,14 @@
 			path = Extension;
 			sourceTree = "<group>";
 		};
-		14A88CAD2D6622ED00957CDB /* InitialFinalLayout */ = {
+		14A88CAD2D6622ED00957CDB /* SegmentationalLayout */ = {
 			isa = PBXGroup;
 			children = (
-				14A88CAE2D6623B300957CDB /* InitialFinalKeyboardView.swift */,
+				14A88CAE2D6623B300957CDB /* SegmentationalKeyboardView.swift */,
+				1455B61C30E3AC40005998E6 /* InitialFinalKeyboardView.swift */,
+				1455B62230E3B98F005998E6 /* OnsetNucleusCodaKeyboardView.swift */,
 			);
-			path = InitialFinalLayout;
+			path = SegmentationalLayout;
 			sourceTree = "<group>";
 		};
 		7904A1DA2771481200963CAB /* NGramBuilder */ = {
@@ -843,7 +849,7 @@
 				79B9B5A625F34A1200238E80 /* KeyCap.swift */,
 				79B9B5A525F34A1200238E80 /* KeyHintLayer.swift */,
 				79BE977E26D74B1E0059E58A /* Keypad */,
-				14A88CAD2D6622ED00957CDB /* InitialFinalLayout */,
+				14A88CAD2D6622ED00957CDB /* SegmentationalLayout */,
 				79B9B5A225F34A1200238E80 /* KeyPopupView.swift */,
 				79B9B5A025F34A1200238E80 /* KeyView.swift */,
 				79B9B5A325F34A1200238E80 /* LayoutConstants.swift */,
@@ -1578,7 +1584,8 @@
 				79B9B5F425F34A1200238E80 /* RimeApi.swift in Sources */,
 				796E53F126E6E3CD00C9B187 /* PadFull4RowsKeyboardViewLayout.swift in Sources */,
 				79B23738267832BD009FF854 /* KeypadView.swift in Sources */,
-				14A88CAF2D6623B300957CDB /* InitialFinalKeyboardView.swift in Sources */,
+				1455B61D30E3AC4B005998E6 /* InitialFinalKeyboardView.swift in Sources */,
+				14A88CAF2D6623B300957CDB /* SegmentationalKeyboardView.swift in Sources */,
 				79B9B5F725F34A1200238E80 /* RimeInputEngine.swift in Sources */,
 				79B9B60825F34A1200238E80 /* KeyPopupView.swift in Sources */,
 				79B9B60325F34A1200238E80 /* Settings.swift in Sources */,
@@ -1587,6 +1594,7 @@
 				146EB3CE29FC627B006A40C6 /* UILabel+Extension.swift in Sources */,
 				79248CD528274CB200AB1327 /* RimePluginExtension.mm in Sources */,
 				79305FF4260A6EF7002131EF /* DefaultDictionary.swift in Sources */,
+				1455B62330E3B98F005998E6 /* OnsetNucleusCodaKeyboardView.swift in Sources */,
 				79BE976326D749720059E58A /* CandidateSegmentControlCell.swift in Sources */,
 				795A69DC2700810F00CDDC52 /* CompositionLabel.swift in Sources */,
 				79D4E1BF26422C6E00857D7D /* DataFileManager.swift in Sources */,
