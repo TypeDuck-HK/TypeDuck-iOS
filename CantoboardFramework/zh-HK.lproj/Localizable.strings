@@ -22,10 +22,10 @@
 "KeyRoute" = "路線";
 "KeyReturn" = "換行";
 
-"noCandidateHint.initialMissing" = "無候選，是否遺留聲母？";
-"noCandidateHint.onsetMissing" = "無候選，是否遺留聲母？";
-"noCandidateHint.nucleusMissing" = "無候選，是否遺留韻腹？";
-"noCandidateHint.codaMissing" = "無候選，是否遺留韻尾？";
+"noCandidateHint.initialMissing" = "無候選，是否遺漏聲母？";
+"noCandidateHint.onsetMissing" = "無候選，是否遺漏聲母？";
+"noCandidateHint.nucleusMissing" = "無候選，是否遺漏韻腹？";
+"noCandidateHint.codaMissing" = "無候選，是否遺漏韻尾？";
 "noCandidateHint.wildcardFinalMissing" = "請於＊後輸入韻母";
 "noCandidateHint.wildcardNucleusMissing" = "請於＊後輸入韻腹";
 "noCandidateHint.underspecification" = "請至少指定一個部分";
