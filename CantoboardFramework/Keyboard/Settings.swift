@@ -49,13 +49,19 @@ public enum CantoneseKeyboardLayout: String, Codable {
     case qwerty = "qwerty"
     case tenKeys = "tenKeys"
     case initialFinal = "initialFinal"
+    case onsetNucleusCoda = "onsetNucleusCoda"
     
     var toRimeSchema: RimeSchema {
         switch self {
         case .qwerty: return .jyutping
         case .tenKeys: return .jyutping10keys
         case .initialFinal: return .jyutpingInitialFinal
+        case .onsetNucleusCoda: return .jyutpingOnsetNucleusCoda
         }
+    }
+    
+    public var isSegmentational: Bool {
+        toRimeSchema.isSegmentational
     }
 }
 
@@ -298,18 +304,20 @@ public struct RimeSettings: Codable, Equatable {
     }
 }
 
-public struct JyutpingInitialFinalLayoutSettings: Codable, Equatable {
-    private static let defaultCustomizeKeyColor: Bool = false
-    private static let defaultInitialKeyColor: UIColor = ButtonColor.jyutpingInitialFinalDefaultInitialKeyColor
-    private static let defaultFinalKeyColor: UIColor = ButtonColor.jyutpingInitialFinalDefaultFinalKeyColor
-    private static let defaultToneKeyColor: UIColor = ButtonColor.jyutpingInitialFinalDefaultToneKeyColor
-    private static let defaultPunctuationKeyColor: UIColor = ButtonColor.jyutpingInitialFinalDefaultPunctuationKeyColor
-    private static let defaultSpaceKeyColor: UIColor = ButtonColor.jyutpingInitialFinalDefaultSpaceKeyColor
-    private static let defaultSystemKeyColor: UIColor = ButtonColor.jyutpingInitialFinalDefaultSystemKeyColor
+public struct JyutpingSegmentationalLayoutSettings: Codable, Equatable {
+    private static let defaultCustomizeKeyColor: Bool = true
+    private static let defaultInitialKeyColor: UIColor = ButtonColor.jyutpingSegmentationalDefaultInitialKeyColor
+    private static let defaultFinalOrNucleusKeyColor: UIColor = ButtonColor.jyutpingSegmentationalDefaultFinalOrNucleusKeyColor
+    private static let defaultCodaKeyColor: UIColor = ButtonColor.jyutpingSegmentationalDefaultCodaKeyColor
+    private static let defaultToneKeyColor: UIColor = ButtonColor.jyutpingSegmentationalDefaultToneKeyColor
+    private static let defaultPunctuationKeyColor: UIColor = ButtonColor.jyutpingSegmentationalDefaultPunctuationKeyColor
+    private static let defaultSpaceKeyColor: UIColor = ButtonColor.jyutpingSegmentationalDefaultSpaceKeyColor
+    private static let defaultSystemKeyColor: UIColor = ButtonColor.jyutpingSegmentationalDefaultSystemKeyColor
     
     public var customizeKeyColor: Bool
     public var initialKeyColor: UIColor
-    public var finalKeyColor: UIColor
+    public var finalOrNucleusKeyColor: UIColor
+    public var codaKeyColor: UIColor
     public var toneKeyColor: UIColor
     public var punctuationKeyColor: UIColor
     public var spaceKeyColor: UIColor
@@ -318,7 +326,8 @@ public struct JyutpingInitialFinalLayoutSettings: Codable, Equatable {
     public init() {
         customizeKeyColor = Self.defaultCustomizeKeyColor
         initialKeyColor = Self.defaultInitialKeyColor
-        finalKeyColor = Self.defaultFinalKeyColor
+        finalOrNucleusKeyColor = Self.defaultFinalOrNucleusKeyColor
+        codaKeyColor = Self.defaultCodaKeyColor
         toneKeyColor = Self.defaultToneKeyColor
         punctuationKeyColor = Self.defaultPunctuationKeyColor
         spaceKeyColor = Self.defaultSpaceKeyColor
@@ -329,7 +338,8 @@ public struct JyutpingInitialFinalLayoutSettings: Codable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         customizeKeyColor = try container.decodeIfPresent(Bool.self, forKey: .customizeKeyColor) ?? Self.defaultCustomizeKeyColor
         initialKeyColor = try container.decodeIfPresent(UIColor.self, forKey: .initialKeyColor) ?? Self.defaultInitialKeyColor
-        finalKeyColor = try container.decodeIfPresent(UIColor.self, forKey: .finalKeyColor) ?? Self.defaultFinalKeyColor
+        finalOrNucleusKeyColor = try container.decodeIfPresent(UIColor.self, forKey: .finalOrNucleusKeyColor) ?? Self.defaultFinalOrNucleusKeyColor
+        codaKeyColor = try container.decodeIfPresent(UIColor.self, forKey: .codaKeyColor) ?? Self.defaultCodaKeyColor
         toneKeyColor = try container.decodeIfPresent(UIColor.self, forKey: .toneKeyColor) ?? Self.defaultToneKeyColor
         punctuationKeyColor = try container.decodeIfPresent(UIColor.self, forKey: .punctuationKeyColor) ?? Self.defaultPunctuationKeyColor
         spaceKeyColor = try container.decodeIfPresent(UIColor.self, forKey: .spaceKeyColor) ?? Self.defaultSpaceKeyColor
@@ -406,7 +416,7 @@ public struct Settings: Codable, Equatable {
     private static let defaultQuick3FixedOrderNumPopularCandidates: UInt8 = 3
     private static let defaultLanguageState: LanguageState = LanguageState()
     private static let defaultEnableDictionaryPanel: Bool = true
-    private static let defaultJyutpingInitialFinalLayoutSettings: JyutpingInitialFinalLayoutSettings = JyutpingInitialFinalLayoutSettings()
+    private static let defaultJyutpingSegmentationalLayoutSettings: JyutpingSegmentationalLayoutSettings = JyutpingSegmentationalLayoutSettings()
     private static let defaultAccessibilitySettings: AccessibilitySettings = AccessibilitySettings()
 
     public var interfaceLanguage: InterfaceLanguage
@@ -448,7 +458,7 @@ public struct Settings: Codable, Equatable {
     public var quick3FixedOrderNumPopularCandidates: UInt8
     public var languageState: LanguageState
     public var enableDictionaryPanel: Bool
-    public var jyutpingInitialFinalLayoutSettings: JyutpingInitialFinalLayoutSettings
+    public var jyutpingSegmentationalLayoutSettings: JyutpingSegmentationalLayoutSettings
     public var accessibilitySettings: AccessibilitySettings
     
     public var shouldUseLiquidGlassTheme: Bool {
@@ -498,7 +508,7 @@ public struct Settings: Codable, Equatable {
         quick3FixedOrderNumPopularCandidates = Self.defaultQuick3FixedOrderNumPopularCandidates
         languageState = Self.defaultLanguageState
         enableDictionaryPanel = Self.defaultEnableDictionaryPanel
-        jyutpingInitialFinalLayoutSettings = Self.defaultJyutpingInitialFinalLayoutSettings
+        jyutpingSegmentationalLayoutSettings = Self.defaultJyutpingSegmentationalLayoutSettings
         accessibilitySettings = Self.defaultAccessibilitySettings
     }
     
@@ -543,7 +553,7 @@ public struct Settings: Codable, Equatable {
         self.quick3FixedOrderNumPopularCandidates = try container.decodeIfPresent(UInt8.self, forKey: .quick3FixedOrderNumPopularCandidates) ?? Settings.defaultQuick3FixedOrderNumPopularCandidates
         self.languageState = try container.decodeIfPresent(LanguageState.self, forKey: .languageState) ?? Settings.defaultLanguageState
         self.enableDictionaryPanel = try container.decodeIfPresent(Bool.self, forKey: .enableDictionaryPanel) ?? Settings.defaultEnableDictionaryPanel
-        self.jyutpingInitialFinalLayoutSettings = try container.decodeIfPresent(JyutpingInitialFinalLayoutSettings.self, forKey: .jyutpingInitialFinalLayoutSettings) ?? Settings.defaultJyutpingInitialFinalLayoutSettings
+        self.jyutpingSegmentationalLayoutSettings = try container.decodeIfPresent(JyutpingSegmentationalLayoutSettings.self, forKey: .jyutpingSegmentationalLayoutSettings) ?? Settings.defaultJyutpingSegmentationalLayoutSettings
         self.accessibilitySettings = try container.decodeIfPresent(AccessibilitySettings.self, forKey: .accessibilitySettings) ?? Settings.defaultAccessibilitySettings
     }
     

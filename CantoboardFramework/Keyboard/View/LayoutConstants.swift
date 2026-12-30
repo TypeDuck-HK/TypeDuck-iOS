@@ -351,9 +351,9 @@ class LayoutConstants: Copyable {
     
     let keypadButtonUnitSize: CGSize
     
-    let initialFinalLayoutTextHeight: CGFloat
-    let initialFinalLayoutButtonGap: CGFloat
-    let initialFinalLayoutButtonGroupGap: CGFloat
+    let segmentationalLayoutTextHeight: CGFloat
+    let segmentationalLayoutButtonGap: CGFloat
+    let segmentationalLayoutButtonGroupGap: CGFloat
     
     var keyboardWidth: CGFloat
     
@@ -412,9 +412,9 @@ class LayoutConstants: Copyable {
         let height = ((keyboardSize.height - keyboardViewTopInset - keyboardViewBottomInset - autoCompleteBarHeight) - 3 * buttonGapX) / 4
         keypadButtonUnitSize = CGSize(width: width, height: height)
         
-        initialFinalLayoutTextHeight = (keyboardHeight - autoCompleteBarHeight - keyboardViewTopInset - keyboardViewBottomInset - keyHeight) / 8
-        initialFinalLayoutButtonGap = keyboardWidth / 240
-        initialFinalLayoutButtonGroupGap = keyboardWidth / 120
+        segmentationalLayoutTextHeight = (keyboardHeight - autoCompleteBarHeight - keyboardViewTopInset - keyboardViewBottomInset - keyHeight) / 8
+        segmentationalLayoutButtonGap = keyboardWidth / 480 + keyboardHeight / 160
+        segmentationalLayoutButtonGroupGap = keyboardWidth / 240 + keyboardHeight / 80
         
         switch idiom {
         case .phone:
@@ -443,9 +443,9 @@ class LayoutConstants: Copyable {
         self.buttonGapX = copyOf.buttonGapX
         self.keyRowGapY = copyOf.keyRowGapY
         self.keypadButtonUnitSize = copyOf.keypadButtonUnitSize
-        self.initialFinalLayoutTextHeight = copyOf.initialFinalLayoutTextHeight
-        self.initialFinalLayoutButtonGap = copyOf.initialFinalLayoutButtonGap
-        self.initialFinalLayoutButtonGroupGap = copyOf.initialFinalLayoutButtonGroupGap
+        self.segmentationalLayoutTextHeight = copyOf.segmentationalLayoutTextHeight
+        self.segmentationalLayoutButtonGap = copyOf.segmentationalLayoutButtonGap
+        self.segmentationalLayoutButtonGroupGap = copyOf.segmentationalLayoutButtonGroupGap
         self.candidatePaneViewLeftRightInset = copyOf.candidatePaneViewLeftRightInset
         self.compositionViewHeight = copyOf.compositionViewHeight
         self.filterBarViewHeight = copyOf.filterBarViewHeight

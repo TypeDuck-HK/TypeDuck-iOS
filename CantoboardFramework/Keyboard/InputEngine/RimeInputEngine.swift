@@ -22,10 +22,11 @@ public enum RimeSchema: String, Codable {
     case loengfan = "loengfan"
     case jyutping10keys = "jyut6ping3_mobile_10keys"
     case jyutpingInitialFinal = "jyut6ping3_mobile_initial_final"
+    case jyutpingOnsetNucleusCoda = "jyut6ping3_mobile_onset_nucleus_coda"
     
     var signChar: String {
         switch self {
-        case .jyutping, .jyutping10keys, .jyutpingInitialFinal: return "粵"
+        case .jyutping, .jyutping10keys, .jyutpingInitialFinal, .jyutpingOnsetNucleusCoda: return "粵"
         case .cangjie3, .cangjie5: return "倉"
         case .yale: return "耶"
         case .quick3, .quick5: return "速"
@@ -46,12 +47,13 @@ public enum RimeSchema: String, Codable {
         case .stroke: return "筆劃"
         case .jyutping10keys: return "粵格"
         case .jyutpingInitialFinal: return "粵韻"
+        case .jyutpingOnsetNucleusCoda: return "粵拆"
         }
     }
     
     var isKeypadBased: Bool {
         switch self {
-        case .stroke, .jyutping10keys, .jyutpingInitialFinal: return true
+        case .stroke, .jyutping10keys, .jyutpingInitialFinal, .jyutpingOnsetNucleusCoda: return true
         default: return false
         }
     }
@@ -61,6 +63,10 @@ public enum RimeSchema: String, Codable {
         case .jyutping10keys: return true
         default: return false
         }
+    }
+    
+    var isJyutpingFamily: Bool {
+        self == .jyutping || self == .jyutping10keys || self == .jyutpingInitialFinal || self == .jyutpingOnsetNucleusCoda
     }
     
     var isCangjieFamily: Bool {
@@ -73,7 +79,14 @@ public enum RimeSchema: String, Codable {
     
     var isCantonese: Bool {
         switch self {
-        case .jyutping, .yale, .jyutping10keys, .jyutpingInitialFinal: return true
+        case .jyutping, .yale, .jyutping10keys, .jyutpingInitialFinal, .jyutpingOnsetNucleusCoda: return true
+        default: return false
+        }
+    }
+    
+    var isSegmentational: Bool {
+        switch self {
+        case .jyutpingInitialFinal, .jyutpingOnsetNucleusCoda: return true
         default: return false
         }
     }
@@ -81,13 +94,13 @@ public enum RimeSchema: String, Codable {
     var supportCantoneseTonalInput: Bool {
         switch self {
         case .jyutping, .yale, .loengfan: return true
-        default: return false // .jyutpingInitialFinal does not support long press
+        default: return false // .jyutpingInitialFinal and .jyutpingOnsetNucleusCoda does not support long press
         }
     }
     
     var supportMixedMode: Bool {
         switch self {
-        case .stroke, .jyutping10keys, .jyutpingInitialFinal: return false
+        case .stroke, .jyutping10keys, .jyutpingInitialFinal, .jyutpingOnsetNucleusCoda: return false
         default: return true
         }
     }
@@ -120,7 +133,8 @@ class RimeInputEngine: NSObject, InputEngine {
     }
     
     func processChar(_ char: Character) -> Bool {
-        let char = schema != .jyutping10keys && schema != .jyutpingInitialFinal ? char.lowercasedChar : char
+        // In 10-keys, initial-final and onset-nucleus-coda layouts, uppercase characters have different meanings
+        let char = schema != .jyutping10keys && !schema.isSegmentational ? char.lowercasedChar : char
         if rawInput?.text.last == "'" && char == "'" { return true }
         if let asciiValue = char.asciiValue {
             processKey(Int32(asciiValue))

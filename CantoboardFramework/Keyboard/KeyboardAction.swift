@@ -65,7 +65,7 @@ enum KeyboardAction: Equatable, ExpressibleByStringLiteral {
     capsLock,
     character(String),
     emoji(String),
-    initialFinalTone(String),
+    segmentational(String),
     keyboardType(KeyboardType),
     moveCursorBackward,
     moveCursorForward,

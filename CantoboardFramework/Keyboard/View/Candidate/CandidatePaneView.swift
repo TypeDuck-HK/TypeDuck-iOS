@@ -617,15 +617,16 @@ extension CandidatePaneView: UICollectionViewDataSource {
         return 1 + (candidateOrganizer?.getNumberOfSections() ?? 0)
     }
     
-    private func shouldDisplayWildcardHint(in collectionViewSection: Int) -> Bool {
-        if collectionViewSection == 0 { return false }
+    private func noCandidateHint(in collectionViewSection: Int) -> String? {
+        if collectionViewSection == 0 { return nil }
         let candidateCount = candidateOrganizer?.getCandidateCount(section: translateCollectionViewSectionToCandidateSection(collectionViewSection)) ?? 0
-        return candidateCount == 0 && candidateOrganizer?.shouldDisplayWildcardHint ?? false
+        if candidateCount != 0 { return nil }
+        return candidateOrganizer?.noCandidateHint
     }
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         if section == 0 { return groupByEnabled ? 1 : 0 }
-        if shouldDisplayWildcardHint(in: section) { return 1 }
+        if noCandidateHint(in: section) != nil { return 1 }
         return candidateOrganizer?.getCandidateCount(section: translateCollectionViewSectionToCandidateSection(section)) ?? 0
     }
     
@@ -690,7 +691,7 @@ extension CandidatePaneView: UICollectionViewDataSource {
     }
     
     func collectionView(_ collectionView: UICollectionView, shouldSelectItemAt indexPath: IndexPath) -> Bool {
-        return !shouldDisplayWildcardHint(in: indexPath.section)
+        return noCandidateHint(in: indexPath.section) == nil
     }
 }
 
@@ -745,9 +746,7 @@ extension CandidatePaneView: UICollectionViewDelegateFlowLayout {
     
     private func computeCellSize(collectionViewIndexPath: IndexPath, withInfoIcon: Bool) -> CGSize {
         let candidateIndexPath = translateCollectionViewIndexPathToCandidateIndexPath(collectionViewIndexPath)
-        guard let text =
-                shouldDisplayWildcardHint(in: collectionViewIndexPath.section) ? LocalizedStrings.wildcardHint :
-                candidateOrganizer?.getCandidate(indexPath: candidateIndexPath) else {
+        guard let text = noCandidateHint(in: collectionViewIndexPath.section) ?? candidateOrganizer?.getCandidate(indexPath: candidateIndexPath) else {
             DDLogInfo("Invalid IndexPath \(candidateIndexPath.description). Candidate does not exist.")
             return .zero
         }
@@ -834,9 +833,7 @@ extension CandidatePaneView: CandidateCollectionViewDelegate {
             cell.update(selectedGroupByMode: candidateOrganizer.groupByMode)
         } else if let cell = cell as? CandidateCell {
             let candidateIndexPath = translateCollectionViewIndexPathToCandidateIndexPath(indexPath)
-            guard let candidate =
-                    shouldDisplayWildcardHint(in: indexPath.section) ? LocalizedStrings.wildcardHint :
-                    candidateOrganizer.getCandidate(indexPath: candidateIndexPath) else { return }
+            guard let candidate = noCandidateHint(in: indexPath.section) ?? candidateOrganizer.getCandidate(indexPath: candidateIndexPath) else { return }
             let comment = candidateOrganizer.getCandidateComment(indexPath: candidateIndexPath)
             cell.frame = CGRect(origin: cell.frame.origin, size: computeCellSize(collectionViewIndexPath: indexPath, withInfoIcon: false))
             cell.setup(candidate, comment, keyboardState, mode)

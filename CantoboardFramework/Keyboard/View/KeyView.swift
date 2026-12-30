@@ -281,12 +281,16 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         
         if self is KeypadButton {
             switch keyCap {
-            case .jyutPingInitialFinal:
+            case .jyutPingSegmentational(.initialFinal, _, _):
                 contentEdgeInsets = .zero
                 titleEdgeInsets = .zero
-                layer.cornerRadius = layoutConstants.ref.initialFinalLayoutButtonGap
-                titleLabelFontSize = KeyHintLayer.fontSizePerHeight * layoutConstants.ref.initialFinalLayoutTextHeight
+                layer.cornerRadius = layoutConstants.ref.segmentationalLayoutButtonGap
+                titleLabelFontSize = KeyHintLayer.fontSizePerHeight * layoutConstants.ref.segmentationalLayoutTextHeight
                 titleLabel?.font = .systemFont(ofSize: titleLabelFontSize)
+            case .jyutPingSegmentational(.onsetNucleusCoda, _, _):
+                contentEdgeInsets = .zero
+                titleEdgeInsets = .zero
+                layer.cornerRadius *= 0.75
             case .character, .stroke:
                 titleLabelFontSize = Self.keypadButtonFontSize * orientationalFontRatio
                 titleLabel?.font = Self.cachedSystemFont(ofSize: titleLabelFontSize)
@@ -313,13 +317,16 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
     }
     
     private func setupKeyHint(_ keyCap: KeyCap, _ buttonHintTitle: String?, _ foregroundColor: UIColor, keyHintLayer: inout KeyHintLayer?) {
-        if let buttonHintTitle = buttonHintTitle {
+        if var buttonHintTitle = buttonHintTitle {
             if keyHintLayer == nil {
                 let newKeyHintLayer = KeyHintLayer()
                 newKeyHintLayer.foregroundColor = keyCap.buttonHintFgColor.resolvedColor(with: traitCollection).cgColor
                 keyHintLayer = newKeyHintLayer
                 layer.addSublayer(newKeyHintLayer)
                 newKeyHintLayer.layoutSublayers()
+            }
+            if layoutConstants.ref.idiom == .phone, layoutConstants.ref.isPortrait, case .jyutPingSegmentational = keyCap {
+                buttonHintTitle = buttonHintTitle.map(String.init).joined(separator: "\n") // TODO use vertical text string attribute and position correctly
             }
             keyHintLayer?.setup(keyCap: keyCap, hintText: buttonHintTitle)
         } else {
@@ -361,7 +368,7 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         
         if let keyHintLayer = rightKeyHintLayer {
             keyHintLayer.isHidden = popupView != nil
-            if case .jyutPingInitialFinal = keyCap {
+            if case .jyutPingSegmentational = keyCap {
                 layout(textLayer: keyHintLayer, atTopRightCornerWithInsets: KeyHintLayer.hintInsets, heightRatio: 0.5)
             } else {
                 layout(textLayer: keyHintLayer, atTopRightCornerWithInsets: KeyHintLayer.hintInsets)

@@ -307,17 +307,24 @@ extension Settings {
                 ),
             ]
         )
-        let jyutpingInitialFinalLayoutSettingsSection = Section(
-            LocalizedStrings.jyutpingInitialFinalLayoutSettings,
+        let jyutpingSegmentationalLayoutSettingsSection = Section(
+            Settings.cached.cantoneseKeyboardLayout == .initialFinal ? LocalizedStrings.jyutpingInitialFinalLayoutSettings : LocalizedStrings.jyutpingOnsetNucleusCodaLayoutSettings,
             [
-                Switch(LocalizedStrings.customizeKeyColor, \.jyutpingInitialFinalLayoutSettings.customizeKeyColor),
-            ] + (Settings.cached.jyutpingInitialFinalLayoutSettings.customizeKeyColor ? [
-                ColorPicker(LocalizedStrings.initialKeyColor, \.jyutpingInitialFinalLayoutSettings.initialKeyColor),
-                ColorPicker(LocalizedStrings.finalKeyColor, \.jyutpingInitialFinalLayoutSettings.finalKeyColor),
-                ColorPicker(LocalizedStrings.toneKeyColor, \.jyutpingInitialFinalLayoutSettings.toneKeyColor),
-                ColorPicker(LocalizedStrings.punctuationKeyColor, \.jyutpingInitialFinalLayoutSettings.punctuationKeyColor),
-                ColorPicker(LocalizedStrings.spaceKeyColor, \.jyutpingInitialFinalLayoutSettings.spaceKeyColor),
-                ColorPicker(LocalizedStrings.systemKeyColor, \.jyutpingInitialFinalLayoutSettings.systemKeyColor),
+                Switch(LocalizedStrings.customizeKeyColor, \.jyutpingSegmentationalLayoutSettings.customizeKeyColor),
+            ] + (Settings.cached.jyutpingSegmentationalLayoutSettings.customizeKeyColor ? (
+                Settings.cached.cantoneseKeyboardLayout == .initialFinal ? [
+                    ColorPicker(LocalizedStrings.initialKeyColor, \.jyutpingSegmentationalLayoutSettings.initialKeyColor),
+                    ColorPicker(LocalizedStrings.finalKeyColor, \.jyutpingSegmentationalLayoutSettings.finalOrNucleusKeyColor),
+                ] : [
+                    ColorPicker(LocalizedStrings.onsetKeyColor, \.jyutpingSegmentationalLayoutSettings.initialKeyColor),
+                    ColorPicker(LocalizedStrings.nucleusKeyColor, \.jyutpingSegmentationalLayoutSettings.finalOrNucleusKeyColor),
+                    ColorPicker(LocalizedStrings.codaKeyColor, \.jyutpingSegmentationalLayoutSettings.codaKeyColor),
+                ]
+            ) + [
+                ColorPicker(LocalizedStrings.toneKeyColor, \.jyutpingSegmentationalLayoutSettings.toneKeyColor),
+                ColorPicker(LocalizedStrings.punctuationKeyColor, \.jyutpingSegmentationalLayoutSettings.punctuationKeyColor),
+                ColorPicker(LocalizedStrings.spaceKeyColor, \.jyutpingSegmentationalLayoutSettings.spaceKeyColor),
+                ColorPicker(LocalizedStrings.systemKeyColor, \.jyutpingSegmentationalLayoutSettings.systemKeyColor),
             ] : [])
         )
         let reverseLookupSettingsSection = Section(
@@ -379,6 +386,7 @@ extension Settings {
                             LocalizedStrings.cantoneseKeyboardLayout_qwerty: .qwerty,
                             LocalizedStrings.cantoneseKeyboardLayout_tenKeys: .tenKeys,
                             LocalizedStrings.cantoneseKeyboardLayout_initialFinal: .initialFinal,
+                            LocalizedStrings.cantoneseKeyboardLayout_onsetNucleusCoda: .onsetNucleusCoda,
                         ]
                     ),
                 ] + (isQwerty ? [
@@ -390,7 +398,7 @@ extension Settings {
                     ),
                 ] : [])
             ),
-            Settings.cached.cantoneseKeyboardLayout == .initialFinal ? jyutpingInitialFinalLayoutSettingsSection : nil,
+            Settings.cached.cantoneseKeyboardLayout.isSegmentational ? jyutpingSegmentationalLayoutSettingsSection : nil,
             isQwerty ? reverseLookupSettingsSection : nil,
             Section(
                 LocalizedStrings.englishInputSettings,

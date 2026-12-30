@@ -746,18 +746,54 @@ class CandidateOrganizer {
         (candidateSource as? AutoSuggestionCandidateSource)?.cannotExpand ?? false
     }
     
-    // If there are any initial wildcards not followed by a final, show wildcard hint.
-    var shouldDisplayWildcardHint: Bool {
-        guard inputController?.inputEngine.rimeSchema == .jyutpingInitialFinal,
-              let text = inputController?.inputEngine.rimeRawInput?.text else { return false }
-        for index in text.indices {
-            if text[index] == "X" { // wildcard
-                let nextIndex = text.index(after: index)
-                if nextIndex == text.endIndex || text[nextIndex] != "9" { // the start of a final
-                    return true
+    var noCandidateHint: String? {
+        guard let inputController = inputController,
+              inputController.inputEngine.rimeSchema.isSegmentational,
+              let rimeRawInput = inputController.inputEngine.rimeRawInput else { return nil }
+        let isInitialFinal = inputController.inputEngine.rimeSchema == .jyutpingInitialFinal
+        let text = rimeRawInput.text
+        var index = text.index(at: rimeRawInput.caretIndex)
+        while let i = index {
+            let prevUnit = text.segmentIndex(before: i).flatMap { text[safe: $0] }
+            let currUnit = text[safe: i]
+            let nextUnit = text.segmentIndex(after: i).flatMap { text[safe: $0] }
+            switch currUnit {
+            case "7", "9": // nucleus or final
+                if prevUnit?.isEnglishLetter == true {
+                    if currUnit == "7" && nextUnit != "8" {
+                        // There is an initial before the nucleus, but there is no coda after the nucleus. Show a coda missing hint.
+                        return LocalizedStrings.noCandidateHint_codaMissing
+                    } else {
+                        // The syllable is completed with initial-final or onset-nucleus-coda. Not the user's fault even if there are no candidates available. Show no hint.
+                    }
+                } else {
+                    // If there is no initial before the nucleus or final, including cases when it is at the start of the string, show an initial missing hint.
+                    return isInitialFinal ? LocalizedStrings.noCandidateHint_initialMissing : LocalizedStrings.noCandidateHint_onsetMissing
+                }
+            case "8": // coda
+                if prevUnit == "7" {
+                    // There is a nucleus before the coda. Defer checking of segment before the previous unit to the next iteration.
+                } else {
+                    // If there is no nucleus before the coda, including cases when it is at the start of the string, show an nucleus missing hint.
+                    return LocalizedStrings.noCandidateHint_nucleusMissing
+                }
+            case "X": // wildcard initial
+                if nextUnit.map({ "7"..."9" ~= $0 }) == true {
+                    // There is a nucleus, coda or final after the wildcard initial. Not the user's fault even if there are no candidates available. Show no hint.
+                } else {
+                    // Nothing or only tone follows the wildcard initial. Show a nucleus or final missing hint specific for wildcard initial.
+                    return isInitialFinal ? LocalizedStrings.noCandidateHint_wildcardFinalMissing : LocalizedStrings.noCandidateHint_wildcardNucleusMissing
+                }
+            default:
+                if text[..<i].hasSuffix("X7X08X0"), nextUnit.map({ "1"..."6" ~= $0 }) != true {
+                    // Disallow the case where where onset, nucleus coda and tone are all not specified.
+                    return LocalizedStrings.noCandidateHint_underspecification
+                } else {
+                    // Candidates should be available for orphan initial or tone. No hint is necessary.
                 }
             }
+            index = text.segmentIndex(before: i)
         }
-        return false
+        return nil
     }
 }

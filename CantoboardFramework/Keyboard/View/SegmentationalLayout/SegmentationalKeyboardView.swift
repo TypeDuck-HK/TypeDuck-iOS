@@ -1,5 +1,5 @@
 //
-//  InitialFinalKeyboardView.swift
+//  SegmentationalKeyboardView.swift
 //  CantoboardFramework
 //
 //  Created by Alex Man on 19/2/25.
@@ -8,36 +8,15 @@
 import Foundation
 import UIKit
 
-class InitialFinalKeyboardView: UIView, BaseKeyboardView {
+protocol SegmentationalKeyboard {
+    var mainButtonLayout: [[[String?]]] { get }
+    func buttonToKeyCap(side: Int, key: String) -> KeyCap
+}
+
+class SegmentationalKeyboardView: UIView, BaseKeyboardView, SegmentationalKeyboard {
     weak var delegate: KeyboardViewDelegate?
     
-    enum LayoutSide {
-        case left, right
-    }
-    
-    enum KeyCapType {
-        case initial, final, tone, punctuation
-    }
-    
-    private let leftButtonLayout: [[String?]] = [
-        ["b", "p", "m", "f"],
-        ["d", "t", "n", "l"],
-        ["z", "c", "s", "j"],
-        ["g", "k", "N", "h"],
-        ["G", "K", "w", "X"],
-        ["。", "，", "？", "！"],
-    ]
-    
-    private let rightButtonLayout: [[String?]] = [
-        ["aa", "aai", "aau", "aam", "aan", "aang", "aap", "aat", "aak", "m"],
-        [nil, "ai", "au", "am", "an", "ang", "ap", "at", "ak", "ng"],
-        ["e", "ei", "eu", "em", nil, "eng", "ep", nil, "ek", "1"],
-        ["i", nil, "iu", "im", "in", "ing", "ip", "it", "ik", "2"],
-        ["o", "oi", "ou", nil, "on", "ong", nil, "ot", "ok", "3"],
-        ["u", "ui", nil, nil, "un", "ung", nil, "ut", "uk", "4"],
-        ["oe", "eoi", nil, nil, "eon", "oeng", nil, "eot", "oek", "5"],
-        ["yu", nil, nil, nil, "yun", nil, nil, "yut", nil, "6"],
-    ]
+    var mainButtonLayout: [[[String?]]] { fatalError("This property must be overridden") }
     
     private let bottomButtonLayout: [[KeyCap]] = [[.nextKeyboard, .toggleInputMode(.english, nil), .keyboardType(.numeric), .keyboardType(.emojis)], [.space(.space)], [.backspace, .returnKey(.default), .dismissKeyboard]]
     
@@ -46,8 +25,7 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
     
     private var viewDidSetup = false
     private var touchHandler: TouchHandler?
-    private var leftButtons: [[KeypadButton?]] = []
-    private var rightButtons: [[KeypadButton?]] = []
+    private var mainButtons: [[[KeypadButton?]]] = []
     private var bottomKeyRow: KeyRowView?
     
     private weak var newLineKey: KeyView?
@@ -82,8 +60,8 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
             touchHandler = nil
         } else {
             let touchHandler = TouchHandler(keyboardView: self, keyboardIdiom: state.keyboardIdiom)
-            touchHandler.isInKeyboardMode = state.activeSchema != .jyutpingInitialFinal
-            touchHandler.allowCaretMoving = state.activeSchema != .jyutpingInitialFinal // TODO FIXME
+            touchHandler.isInKeyboardMode = !state.activeSchema.isSegmentational
+            touchHandler.allowCaretMoving = !state.activeSchema.isSegmentational // TODO FIXME
             self.touchHandler = touchHandler
         }
     }
@@ -106,57 +84,56 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
         }
     }
     
-    private func initLeftRightButtons(side: LayoutSide, buttonLayouts: [[String?]], existingButtons: [[KeypadButton?]]) -> [[KeypadButton?]] {
-        var existingButtons = existingButtons.flatMap { $0.compactMap { $0 } }
-        var buttons: [[KeypadButton?]] = []
-        var x: CGFloat = 0, y: CGFloat = 0
+    private func initMainButtons(buttonLayouts: [[[String?]]], existingButtons: [[[KeypadButton?]]]) -> [[[KeypadButton?]]] {
+        var existingButtons = existingButtons.flatMap { $0.flatMap { $0.compactMap { $0 } } }
+        var buttons: [[[KeypadButton?]]] = []
         
-        for row in buttonLayouts {
-            var buttonRow: [KeypadButton?] = []
-            for c in row {
-                guard let c = c else {
-                    buttonRow.append(nil)
+        for (i, side) in buttonLayouts.enumerated() {
+            var x: CGFloat = 0, y: CGFloat = 0
+            var buttonSide: [[KeypadButton?]] = []
+            
+            for row in side {
+                var buttonRow: [KeypadButton?] = []
+                for c in row {
+                    guard let c = c else {
+                        buttonRow.append(nil)
+                        x += 1
+                        continue
+                    }
+                    
+                    let button: KeypadButton
+                    if !existingButtons.isEmpty {
+                        button = existingButtons.removeFirst()
+                    } else {
+                        button = KeypadButton(layoutConstants: layoutConstants)
+                        button.titleLabel?.adjustsFontSizeToFitWidth = true
+                        addSubview(button)
+                    }
+                    
+                    button.colRowOrigin = CGPoint(x: x, y: y)
+                    button.setKeyCap(buttonToKeyCap(side: i, key: c), keyboardState: state)
+                    button.isKeyEnabled = state.enableState == .enabled
+                    buttonRow.append(button)
                     x += 1
-                    continue
                 }
-                
-                let button: KeypadButton
-                if !existingButtons.isEmpty {
-                    button = existingButtons.removeFirst()
-                } else {
-                    button = KeypadButton(layoutConstants: layoutConstants)
-                    button.titleLabel?.adjustsFontSizeToFitWidth = true
-                    addSubview(button)
-                }
-                
-                let keyCapType: KeyCapType
-                let firstCharacter = c.first
-                switch side {
-                case .left where firstCharacter?.isEnglishLetter == true: keyCapType = .initial
-                case .left: keyCapType = .punctuation
-                case .right where firstCharacter?.isDigit == true: keyCapType = .tone
-                case .right: keyCapType = .final
-                }
-                
-                button.colRowOrigin = CGPoint(x: x, y: y)
-                button.setKeyCap(.jyutPingInitialFinal(keyCapType, c), keyboardState: state)
-                button.isKeyEnabled = state.enableState == .enabled
-                buttonRow.append(button)
-                x += 1
+                buttonSide.append(buttonRow)
+                y += 1
             }
-            buttons.append(buttonRow)
-            y += 1
+            buttons.append(buttonSide)
         }
         existingButtons.forEach { $0.removeFromSuperview() }
         return buttons
     }
     
+    func buttonToKeyCap(side: Int, key: String) -> KeyCap {
+        fatalError("This method must be overridden")
+    }
+    
     private func setupView() {
-        touchHandler?.isInKeyboardMode = state.activeSchema != .jyutpingInitialFinal
-        touchHandler?.allowCaretMoving = state.activeSchema != .jyutpingInitialFinal // TODO FIXME
+        touchHandler?.isInKeyboardMode = !state.activeSchema.isSegmentational
+        touchHandler?.allowCaretMoving = !state.activeSchema.isSegmentational // TODO FIXME
         
-        leftButtons = initLeftRightButtons(side: .left, buttonLayouts: leftButtonLayout, existingButtons: leftButtons)
-        rightButtons = initLeftRightButtons(side: .right, buttonLayouts: rightButtonLayout, existingButtons: rightButtons)
+        mainButtons = initMainButtons(buttonLayouts: mainButtonLayout, existingButtons: mainButtons)
         
         bottomKeyRow?.removeFromSuperview()
         let bottomKeyRow = KeyRowView(layoutConstants: layoutConstants)
@@ -175,7 +152,7 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
         refreshSpaceAndReturnKeys()
     }
     
-    private func configureLowerLeftSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
+    func configureLowerLeftSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
         if layoutConstants.ref.idiom == .phone || Settings.cached.padLeftSysKeyAsKeyboardType {
             if let keyboardTypeKeyCapIndex = keyCaps[0].firstIndex(where: { $0.isKeyboardType }) {
                 // Move keyboard type key cap to the left corner.
@@ -194,7 +171,7 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
         }
     }
     
-    private func configureLowerRightSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
+    func configureLowerRightSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
         if layoutConstants.ref.idiom == .phone {
             keyCaps[2] = keyCaps[2].filter { $0 != .dismissKeyboard }
         }
@@ -230,35 +207,24 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
         
         guard viewDidSetup, let candidatePaneView = candidatePaneView else { return }
         
-        guard let leftMaxRowCount = leftButtons.map(\.count).max(),
-              let rightMaxRowCount = rightButtons.map(\.count).max() else { return }
-        let leftButtonsMaxRowCount = CGFloat(leftMaxRowCount)
-        let rightButtonsMaxRowCount = CGFloat(rightMaxRowCount)
-        let totalMaxRowCount = leftButtonsMaxRowCount + rightButtonsMaxRowCount
+        let sideCount = CGFloat(mainButtons.count)
+        let maxRowCounts = mainButtons.map { $0.map(\.count).max().map(CGFloat.init) ?? 0 }
+        let totalMaxRowCount = maxRowCounts.reduce(CGFloat.zero, +)
         let availableWidth = bounds.width - directionalLayoutMargins.leading - directionalLayoutMargins.trailing
-        let totalAvailableButtonWidth = availableWidth - layoutConstants.initialFinalLayoutButtonGroupGap - layoutConstants.initialFinalLayoutButtonGap * (totalMaxRowCount - 2)
+        let totalAvailableButtonWidth = availableWidth - layoutConstants.segmentationalLayoutButtonGroupGap * (sideCount - 1) - layoutConstants.segmentationalLayoutButtonGap * (totalMaxRowCount - sideCount)
         let minButtonWidth = totalAvailableButtonWidth / totalMaxRowCount
         
-        let leftButtonsAvailableWidth = minButtonWidth * leftButtonsMaxRowCount + layoutConstants.initialFinalLayoutButtonGap * (leftButtonsMaxRowCount - 1)
-        let rightButtonsAvailableWidth = minButtonWidth * rightButtonsMaxRowCount + layoutConstants.initialFinalLayoutButtonGap * (rightButtonsMaxRowCount - 1)
-        
         let initialY = layoutConstants.keyboardViewInsets.top + candidatePaneView.rowHeight
-        let availableHeight = bounds.height - directionalLayoutMargins.top - directionalLayoutMargins.bottom - candidatePaneView.rowHeight - layoutConstants.keyHeight - layoutConstants.initialFinalLayoutButtonGroupGap
+        let availableHeight = bounds.height - directionalLayoutMargins.top - directionalLayoutMargins.bottom - candidatePaneView.rowHeight - layoutConstants.keyHeight - layoutConstants.segmentationalLayoutButtonGroupGap
         
-        layoutButtons(leftButtons,
-                      initialX: layoutConstants.keyboardViewInsets.left,
-                      availableWidth: leftButtonsAvailableWidth,
-                      initialY: initialY,
-                      availableHeight: availableHeight,
-                      layoutConstants: layoutConstants)
-        layoutButtons(rightButtons,
-                      initialX: layoutConstants.keyboardViewInsets.left + leftButtonsAvailableWidth + layoutConstants.initialFinalLayoutButtonGroupGap,
-                      availableWidth: rightButtonsAvailableWidth,
-                      initialY: initialY,
-                      availableHeight: availableHeight,
-                      layoutConstants: layoutConstants)
+        var x = layoutConstants.keyboardViewInsets.left
+        for (i, side) in mainButtons.enumerated() {
+            let availableWidth = minButtonWidth * maxRowCounts[i] + layoutConstants.segmentationalLayoutButtonGap * (maxRowCounts[i] - 1)
+            layoutButtons(side, initialX: x, availableWidth: availableWidth, initialY: initialY, availableHeight: availableHeight, layoutConstants: layoutConstants)
+            x += availableWidth + layoutConstants.segmentationalLayoutButtonGroupGap
+        }
         
-        let keyRowMargin = NSDirectionalEdgeInsets(top: layoutConstants.initialFinalLayoutButtonGroupGap, leading: 0, bottom: directionalLayoutMargins.bottom, trailing: 0) // leading: directionalLayoutMargins.leading, trailing: leading: directionalLayoutMargins.trailing
+        let keyRowMargin = NSDirectionalEdgeInsets(top: layoutConstants.segmentationalLayoutButtonGroupGap, leading: 0, bottom: directionalLayoutMargins.bottom, trailing: 0) // leading: directionalLayoutMargins.leading, trailing: leading: directionalLayoutMargins.trailing
         let keyRowHeight = keyRowMargin.top + layoutConstants.keyHeight + keyRowMargin.bottom
         bottomKeyRow?.frame = CGRect(x: 0, y: bounds.height - keyRowHeight, width: frame.width, height: keyRowHeight)
         bottomKeyRow?.directionalLayoutMargins = keyRowMargin
@@ -266,20 +232,20 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
     
     private func layoutButtons(_ buttons: [[KeypadButton?]], initialX: CGFloat, availableWidth: CGFloat, initialY: CGFloat, availableHeight: CGFloat, layoutConstants: LayoutConstants) {
         let numOfRows = CGFloat(buttons.count)
-        let unitHeight = (availableHeight - layoutConstants.initialFinalLayoutButtonGap * (numOfRows - 1)) / numOfRows
+        let unitHeight = (availableHeight - layoutConstants.segmentationalLayoutButtonGap * (numOfRows - 1)) / numOfRows
         var x = initialX, y = initialY
         
         for row in buttons {
             let numOfButtonsInRow = CGFloat(row.count)
-            let unitWidth = (availableWidth - layoutConstants.initialFinalLayoutButtonGap * (numOfButtonsInRow - 1)) / numOfButtonsInRow
+            let unitWidth = (availableWidth - layoutConstants.segmentationalLayoutButtonGap * (numOfButtonsInRow - 1)) / numOfButtonsInRow
             let buttonSize = CGSize(width: unitWidth, height: unitHeight)
             x = initialX
             for button in row {
                 let origin = CGPoint(x: x, y: y)
                 button?.frame = CGRect(origin: origin, size: buttonSize)
-                x += buttonSize.width + layoutConstants.initialFinalLayoutButtonGap
+                x += buttonSize.width + layoutConstants.segmentationalLayoutButtonGap
             }
-            y += unitHeight + layoutConstants.initialFinalLayoutButtonGap
+            y += unitHeight + layoutConstants.segmentationalLayoutButtonGap
         }
     }
     
@@ -304,8 +270,7 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
         
         if prevState.enableState != newState.enableState {
             let isButtonEnabled = newState.enableState == .enabled
-            setButtonsEnabled(buttons: leftButtons, isButtonEnabled: isButtonEnabled)
-            setButtonsEnabled(buttons: rightButtons, isButtonEnabled: isButtonEnabled)
+            setButtonsEnabled(buttons: mainButtons, isButtonEnabled: isButtonEnabled)
             bottomKeyRow?.isEnabled = isButtonEnabled
         }
         
@@ -322,10 +287,12 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
         candidatePaneView?.keyboardState = state
     }
     
-    private func setButtonsEnabled(buttons: [[KeypadButton?]], isButtonEnabled: Bool) {
+    private func setButtonsEnabled(buttons: [[[KeypadButton?]]], isButtonEnabled: Bool) {
         buttons.forEach({
-            $0.forEach({ b in
-                b?.isEnabled = isButtonEnabled
+            $0.forEach({
+                $0.forEach({ b in
+                    b?.isEnabled = isButtonEnabled
+                })
             })
         })
     }
@@ -353,7 +320,7 @@ class InitialFinalKeyboardView: UIView, BaseKeyboardView {
     }
 }
 
-extension InitialFinalKeyboardView: CandidatePaneViewDelegate {
+extension SegmentationalKeyboardView: CandidatePaneViewDelegate {
     func candidatePaneViewCandidateSelected(_ choice: IndexPath) {
         delegate?.handleKey(.selectCandidate(choice))
     }
@@ -369,15 +336,16 @@ extension InitialFinalKeyboardView: CandidatePaneViewDelegate {
     private func candidatePaneViewToggled() {
         setNeedsLayout()
         let isButtonHidden = state.keyboardType == .emojis || candidatePaneView?.mode ?? .row == .table
-        refreshButtonsVisibility(buttons: leftButtons, isButtonHidden: isButtonHidden)
-        refreshButtonsVisibility(buttons: rightButtons, isButtonHidden: isButtonHidden)
+        refreshButtonsVisibility(buttons: mainButtons, isButtonHidden: isButtonHidden)
         bottomKeyRow?.isHidden = isButtonHidden
     }
     
-    private func refreshButtonsVisibility(buttons: [[KeypadButton?]], isButtonHidden: Bool) {
+    private func refreshButtonsVisibility(buttons: [[[KeypadButton?]]], isButtonHidden: Bool) {
         buttons.forEach({
-            $0.forEach({ b in
-                b?.isHidden = isButtonHidden
+            $0.forEach({
+                $0.forEach({ b in
+                    b?.isHidden = isButtonHidden
+                })
             })
         })
     }
@@ -390,12 +358,12 @@ extension InitialFinalKeyboardView: CandidatePaneViewDelegate {
     }
 }
 
-extension InitialFinalKeyboardView {
+extension SegmentationalKeyboardView {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
         
         for touch in touches {
-            // This is not the same as (A ?? B) as? KeyView -- one may be InitialFinalKeyboardView and another may be KeypadButton
+            // This is not the same as (A ?? B) as? KeyView -- one may be SegmentationalKeyboardView and another may be KeypadButton
             guard let key = findTouchingView(touch, with: event) as? KeyView ?? touch.view as? KeyView else { continue }
             touchHandler?.touchBegan(touch, key: key, with: event)
         }

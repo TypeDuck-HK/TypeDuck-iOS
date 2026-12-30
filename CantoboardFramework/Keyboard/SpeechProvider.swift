@@ -37,9 +37,9 @@ class SpeechProvider {
         synthesizer.speak(utterance)
     }
     
-    static func play(initialFinalResource: String) {
+    static func play(segmentationalResource: String) {
         do {
-            audioPlayer = try AVAudioPlayer(contentsOf: URL(fileURLWithPath: "\(DataFileManager.dataResourceDirectory)/InitialFinal/\(initialFinalResource).mp3"))
+            audioPlayer = try AVAudioPlayer(contentsOf: URL(fileURLWithPath: "\(DataFileManager.dataResourceDirectory)/InitialFinal/\(segmentationalResource).mp3"))
             audioPlayer.delegate = speechDelegate
             audioPlayer.play()
         } catch {
@@ -49,7 +49,7 @@ class SpeechProvider {
     }
     
     enum SpeechType {
-        case candidate, committedText, character, initialFinal
+        case candidate, committedText, character, segmentational
     }
     
     private static var inClosureAndHasNotStopped = false
@@ -79,8 +79,8 @@ class SpeechProvider {
         } else {
             lastSpeechType = type
         }
-        if type == .initialFinal {
-            play(initialFinalResource: textOrResource)
+        if type == .segmentational {
+            play(segmentationalResource: textOrResource)
         } else {
             speak(textOrResource)
         }
