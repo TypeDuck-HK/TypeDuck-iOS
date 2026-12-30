@@ -83,6 +83,10 @@ enum ContextualKey: Equatable, ExpressibleByStringLiteral {
     }
 }
 
+enum SegmentationalLayoutType {
+    case initialFinal, onsetNucleusCoda
+}
+
 enum SegmentationalKeyCapType {
     case initial, final, nucleus, coda, tone, punctuation
 }
@@ -110,7 +114,7 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
     cangjie(String, KeyCapHints?, /* children key caps */ [KeyCap]?, CangjieKeyCapMode),
     stroke(String),
     jyutPing10Keys(String),
-    jyutPingSegmentational(SegmentationalKeyCapType, String),
+    jyutPingSegmentational(SegmentationalLayoutType, SegmentationalKeyCapType, String),
     selectRomanization,
     emoji(String),
     keyboardType(KeyboardType),
@@ -152,11 +156,11 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
         case .toggleInputMode(let toInputMode, _, _): return .toggleInputMode(toInputMode)
         case .character(let c, _, _): return .character(c)
         case .cangjie(let c, _, _, _): return .character(c)
-        case .stroke(let c), .jyutPing10Keys(let c), .jyutPingSegmentational(.punctuation, let c): return .character(c)
-        case .jyutPingSegmentational(.initial, let c), .jyutPingSegmentational(.tone, let c): return .segmentational(c)
-        case .jyutPingSegmentational(.nucleus, let c): return .segmentational("7\(c)0")
-        case .jyutPingSegmentational(.coda, let c): return .segmentational("8\(c)0")
-        case .jyutPingSegmentational(.final, let c): return .segmentational("9\(c)0")
+        case .stroke(let c), .jyutPing10Keys(let c), .jyutPingSegmentational(_, .punctuation, let c): return .character(c)
+        case .jyutPingSegmentational(_, .initial, let c), .jyutPingSegmentational(_, .tone, let c): return .segmentational(c)
+        case .jyutPingSegmentational(_, .nucleus, let c): return .segmentational("7\(c)0")
+        case .jyutPingSegmentational(_, .coda, let c): return .segmentational("8\(c)0")
+        case .jyutPingSegmentational(_, .final, let c): return .segmentational("9\(c)0")
         case .emoji(let e): return .emoji(e)
         case .keyboardType(let type): return .keyboardType(type)
         case .moveCursorBackward: return .moveCursorBackward
@@ -197,7 +201,7 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
     var buttonBgColor: UIColor {
         if shouldUseCustomizedKeyColors {
             switch self {
-            case .jyutPingSegmentational(let type, _):
+            case .jyutPingSegmentational(_, let type, _):
                 switch type {
                 case .initial: return Settings.cached.jyutpingSegmentationalLayoutSettings.initialKeyColor
                 case .final, .nucleus: return Settings.cached.jyutpingSegmentationalLayoutSettings.finalOrNucleusKeyColor
@@ -361,11 +365,11 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
             case "W": return "W X Y Z"
             default: return nil
             }
-        case .jyutPingSegmentational(.initial, "G"): return "gw"
-        case .jyutPingSegmentational(.initial, "K"): return "kw"
-        case .jyutPingSegmentational(.initial, "N"): return "ng"
-        case .jyutPingSegmentational(_, "X"): return "＊"
-        case .jyutPingSegmentational(_, let c): return c
+        case .jyutPingSegmentational(_, .initial, "G"): return "gw"
+        case .jyutPingSegmentational(_, .initial, "K"): return "kw"
+        case .jyutPingSegmentational(_, .initial, "N"): return "ng"
+        case .jyutPingSegmentational(_, _, "X"): return "＊"
+        case .jyutPingSegmentational(_, _, let c): return c
         case .selectRomanization: return "選拼音"
         case .exportFile(let namePrefix, _): return namePrefix.capitalized
         case .currency: return SessionState.main.currencySymbol
@@ -400,12 +404,12 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
         case .character(_, let hint, _), .rime(_, let hint, _): return hint?.rightHint ?? barHint
         case .cangjie(let letter, _, _, let cangjieKeyCapMode): return cangjieKeyCapMode == .cangjieRoot ? letter : CangjieConstants.cangjieKeyCaps(letter)
         case .space: return "TypeDuck"
-        case .jyutPingSegmentational(.tone, "1"): return "陰平"
-        case .jyutPingSegmentational(.tone, "2"): return "陰上"
-        case .jyutPingSegmentational(.tone, "3"): return "陰去"
-        case .jyutPingSegmentational(.tone, "4"): return "陽平"
-        case .jyutPingSegmentational(.tone, "5"): return "陽上"
-        case .jyutPingSegmentational(.tone, "6"): return "陽去"
+        case .jyutPingSegmentational(_, .tone, "1"): return "陰平"
+        case .jyutPingSegmentational(_, .tone, "2"): return "陰上"
+        case .jyutPingSegmentational(_, .tone, "3"): return "陰去"
+        case .jyutPingSegmentational(_, .tone, "4"): return "陽平"
+        case .jyutPingSegmentational(_, .tone, "5"): return "陽上"
+        case .jyutPingSegmentational(_, .tone, "6"): return "陽去"
         default: return barHint
         }
     }
@@ -448,15 +452,15 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
     
     var audioFileName: String? {
         switch self {
-        case .jyutPingSegmentational(_, "X"): return nil // Speak spokenText ("百搭") with synthesizer
-        case .jyutPingSegmentational(.initial, "G"): return "gw"
-        case .jyutPingSegmentational(.initial, "K"): return "kw"
-        case .jyutPingSegmentational(.initial, "N"): return "ng"
-        case .jyutPingSegmentational(.initial, let c): return c
-        case .jyutPingSegmentational(.final, let c),
-             .jyutPingSegmentational(.nucleus, let c): return "_" + c
-        case .jyutPingSegmentational(.coda, let c): return "-" + c
-        case .jyutPingSegmentational(.tone, let c): return "__" + c
+        case .jyutPingSegmentational(_, _, "X"): return nil // Speak spokenText ("百搭") with synthesizer
+        case .jyutPingSegmentational(_, .initial, "G"): return "gw"
+        case .jyutPingSegmentational(_, .initial, "K"): return "kw"
+        case .jyutPingSegmentational(_, .initial, "N"): return "ng"
+        case .jyutPingSegmentational(_, .initial, let c): return c
+        case .jyutPingSegmentational(_, .final, let c),
+             .jyutPingSegmentational(_, .nucleus, let c): return "_" + c
+        case .jyutPingSegmentational(_, .coda, let c): return "-" + c
+        case .jyutPingSegmentational(_, .tone, let c): return "__" + c
         default: return nil
         }
     }
@@ -501,8 +505,8 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
             case "z": return "折"
             default: return nil
             }
-        case .jyutPingSegmentational(_, "X"): return "百搭"
-        case .jyutPingSegmentational(.punctuation, let c): return KeyCap(c).spokenText
+        case .jyutPingSegmentational(_, _, "X"): return "百搭"
+        case .jyutPingSegmentational(_, .punctuation, let c): return KeyCap(c).spokenText
         case .cangjie, .jyutPing10Keys, .currency, .keypadRimeDelimiter: return buttonText
         default: return nil
         }
@@ -666,10 +670,10 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
         case "X": return [self, "X̧", "Ẋ", "X̣", "Ẍ"]
         case "Y": return [self, "Ỳ", "Ý", "Ȳ", "Ŷ", "Y̌", "Ÿ"]
         case "Z": return [self, "Ź", "Ẑ", "Ž", "Z̧", "Ż", "Ẓ", "Ƶ", "Ʒ"]
-        case .jyutPingSegmentational(.punctuation, "。"): return ["。", "."]
-        case .jyutPingSegmentational(.punctuation, "，"): return ["，", ","]
-        case .jyutPingSegmentational(.punctuation, "？"): return ["？", "?"]
-        case .jyutPingSegmentational(.punctuation, "！"): return ["！", "!"]
+        case .jyutPingSegmentational(_, .punctuation, "。"): return ["。", "."]
+        case .jyutPingSegmentational(_, .punctuation, "，"): return ["，", ","]
+        case .jyutPingSegmentational(_, .punctuation, "？"): return ["？", "?"]
+        case .jyutPingSegmentational(_, .punctuation, "！"): return ["！", "!"]
         default: return [self]
         }
     }
@@ -733,14 +737,14 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
     
     var isJyutpingSegment: Bool {
         switch self {
-        case .jyutPingSegmentational(let keyCapType, _): return keyCapType != .punctuation
+        case .jyutPingSegmentational(_, let keyCapType, _): return keyCapType != .punctuation
         default: return false
         }
     }
     
     var toJyutpingSegmentationalKeyCapType: SegmentationalKeyCapType? {
         switch self {
-        case .jyutPingSegmentational(let keyCapType, _): return keyCapType
+        case .jyutPingSegmentational(_, let keyCapType, _): return keyCapType
         default: return nil
         }
     }

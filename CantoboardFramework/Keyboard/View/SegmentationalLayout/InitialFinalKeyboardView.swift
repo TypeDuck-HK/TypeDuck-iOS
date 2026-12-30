@@ -39,6 +39,6 @@ class InitialFinalKeyboardView: SegmentationalKeyboardView {
         case 1: keyCapType = .final
         default: fatalError("Unexpected side \(side). 0..<2 expected")
         }
-        return .jyutPingSegmentational(keyCapType, key)
+        return .jyutPingSegmentational(.initialFinal, keyCapType, key)
     }
 }

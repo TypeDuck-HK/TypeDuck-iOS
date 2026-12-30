@@ -413,8 +413,8 @@ class LayoutConstants: Copyable {
         keypadButtonUnitSize = CGSize(width: width, height: height)
         
         segmentationalLayoutTextHeight = (keyboardHeight - autoCompleteBarHeight - keyboardViewTopInset - keyboardViewBottomInset - keyHeight) / 8
-        segmentationalLayoutButtonGap = keyboardWidth / 240
-        segmentationalLayoutButtonGroupGap = keyboardWidth / 120
+        segmentationalLayoutButtonGap = keyboardWidth / 480 + keyboardHeight / 160
+        segmentationalLayoutButtonGroupGap = keyboardWidth / 240 + keyboardHeight / 80
         
         switch idiom {
         case .phone:

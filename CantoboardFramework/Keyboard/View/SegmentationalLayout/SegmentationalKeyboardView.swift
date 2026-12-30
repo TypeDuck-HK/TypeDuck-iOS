@@ -152,7 +152,7 @@ class SegmentationalKeyboardView: UIView, BaseKeyboardView, SegmentationalKeyboa
         refreshSpaceAndReturnKeys()
     }
     
-    private func configureLowerLeftSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
+    func configureLowerLeftSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
         if layoutConstants.ref.idiom == .phone || Settings.cached.padLeftSysKeyAsKeyboardType {
             if let keyboardTypeKeyCapIndex = keyCaps[0].firstIndex(where: { $0.isKeyboardType }) {
                 // Move keyboard type key cap to the left corner.
@@ -171,7 +171,7 @@ class SegmentationalKeyboardView: UIView, BaseKeyboardView, SegmentationalKeyboa
         }
     }
     
-    private func configureLowerRightSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
+    func configureLowerRightSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
         if layoutConstants.ref.idiom == .phone {
             keyCaps[2] = keyCaps[2].filter { $0 != .dismissKeyboard }
         }

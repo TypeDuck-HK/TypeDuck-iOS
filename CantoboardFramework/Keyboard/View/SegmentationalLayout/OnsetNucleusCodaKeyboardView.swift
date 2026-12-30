@@ -7,7 +7,7 @@
 
 class OnsetNucleusCodaKeyboardView: SegmentationalKeyboardView {
     override var mainButtonLayout: [[[String?]]] {
-        [
+        var layout = [
             [
                 ["b", "p", "m", "f"],
                 ["d", "t", "n", "l"],
@@ -30,6 +30,10 @@ class OnsetNucleusCodaKeyboardView: SegmentationalKeyboardView {
                 ["4", "5", "6"],
             ],
         ]
+        var rightSideButtons = ["⌫", "。", "，", "？", "！"]
+        if layoutConstants.ref.idiom == .phone { rightSideButtons = rightSideButtons.reversed() }
+        layout[2] = zip(layout[2], rightSideButtons).map { $0 + [$1] }
+        return layout
     }
     
     override func buttonToKeyCap(side: Int, key: String) -> KeyCap {
@@ -38,10 +42,17 @@ class OnsetNucleusCodaKeyboardView: SegmentationalKeyboardView {
         switch side {
         case 0: keyCapType = .initial
         case 1: keyCapType = .nucleus
+        case 2 where firstCharacter?.isEnglishLetter == true: keyCapType = .coda
         case 2 where firstCharacter?.isDigit == true: keyCapType = .tone
-        case 2: keyCapType = .coda
+        case 2 where firstCharacter == "⌫": return .backspace
+        case 2: keyCapType = .punctuation
         default: fatalError("Unexpected side \(side). 0..<3 expected")
         }
-        return .jyutPingSegmentational(keyCapType, key)
+        return .jyutPingSegmentational(.onsetNucleusCoda, keyCapType, key)
+    }
+    
+    override func configureLowerRightSystemKeyCap(_ keyCaps: inout [[KeyCap]]) {
+        super.configureLowerRightSystemKeyCap(&keyCaps)
+        keyCaps[2] = keyCaps[2].filter { $0 != .backspace }
     }
 }
