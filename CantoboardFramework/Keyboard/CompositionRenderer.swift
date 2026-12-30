@@ -1,5 +1,5 @@
 //
-//  InputBufferRenderer.swift
+//  CompositionRenderer.swift
 //  CantoboardFramework
 //
 //  Created by Alex Man on 9/23/21.
