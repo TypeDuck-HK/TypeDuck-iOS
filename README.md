@@ -25,6 +25,8 @@ Or scan the following QR Code:
   Reverse Lookup feature: Not sure about a character/word's pronunciation or Jyutping spelling? Press and hold the <kbd>r</kbd> key to temporarily switch to another input method. After you type the character/word, the app will automatically switch back to Jyutping.
 - 應用程式內可更改翻譯語言、顯示項目等設定。<br>
   You can change settings such as translation languages and display options in the app.
+- 除「QWERTY」鍵盤外，亦設有「九宮格」、「聲母韻母」及「頭腹尾」佈局可供選擇。<br>
+  Besides QWERTY keyboard, you may also choose from alternative layouts including 10-Key, Initial-Final and Onset-Nucleus-Coda.
 
 欲觀看圖解並了解更多功能，請瀏覽 [typeduck.hk/features](https://typeduck.hk/features/) 並參閲應用程式內指南。<br>
 Visit [typeduck.hk/features](https://typeduck.hk/features/) and check out the in-app guides to view illustrative demos and learn about other features.
