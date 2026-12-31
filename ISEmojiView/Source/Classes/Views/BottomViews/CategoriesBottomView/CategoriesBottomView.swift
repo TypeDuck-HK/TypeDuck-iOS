@@ -55,6 +55,9 @@ final internal class CategoriesBottomView: UIView {
     
     @IBOutlet private weak var collectionView: UICollectionView! {
         didSet {
+            if #available(iOS 26.0, *) {
+                collectionView.topEdgeEffect.isHidden = true
+            }
             collectionView.isUserInteractionEnabled = false
             collectionView.register(CategoryCell.self, forCellWithReuseIdentifier: "CategoryCell")
         }

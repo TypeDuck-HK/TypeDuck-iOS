@@ -63,6 +63,9 @@ internal class EmojiCollectionView: UIView {
     
     @IBOutlet private weak var collectionView: UICollectionView! {
         didSet {
+            if #available(iOS 26.0, *) {
+                collectionView.topEdgeEffect.isHidden = true
+            }
             collectionView.register(EmojiCollectionCell.self, forCellWithReuseIdentifier: emojiCellReuseIdentifier)
         }
     }

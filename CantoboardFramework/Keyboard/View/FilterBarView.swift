@@ -66,6 +66,9 @@ class FilterBarView: UIView {
             let filterCollectionView = UICollectionView(frame: .zero, collectionViewLayout: collectionViewFlowLayout)
             addSubview(filterCollectionView)
             filterCollectionView.translatesAutoresizingMaskIntoConstraints = false
+            if #available(iOS 26.0, *) {
+                filterCollectionView.topEdgeEffect.isHidden = true
+            }
             filterCollectionView.dataSource = self
             filterCollectionView.delegate = self
             filterCollectionView.register(CandidateCell.self, forCellWithReuseIdentifier: CandidateCell.reuseId)

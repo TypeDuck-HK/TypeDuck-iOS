@@ -89,6 +89,9 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
     
     var heightClearance: CGFloat?
     
+    private var keyContentEdgeInsets: UIEdgeInsets = .zero
+    private var keyTitleEdgeInsets: UIEdgeInsets = .zero
+    
     // We have to override the title to always render using HK style to center full width symbols.
     override func setTitle(_ title: String?, for state: UIControl.State) {
         super.setTitle(title, for: state)
@@ -183,8 +186,8 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         setTitleColor(foregroundColor, for: .normal)
         setTitleColor(ButtonColor.placeholderKeyForegroundColor, for: .disabled)
         tintColor = foregroundColor
-        contentEdgeInsets = layoutConstants.ref.keyViewInsets
-        titleEdgeInsets = keyCap.buttonTitleInset
+        keyContentEdgeInsets = layoutConstants.ref.keyViewInsets
+        keyTitleEdgeInsets = keyCap.buttonTitleInset
         layer.cornerRadius = layoutConstants.ref.cornerRadius
         titleLabelFontSize = layoutConstants.ref.getButtonFontSize(keyCap.unescaped) * (isPadTopRowButton ? 0.75 : 1) * orientationalFontRatio
         
@@ -232,13 +235,7 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
             // titleLabel?.lineBreakMode = .byClipping
             setHighlightedBackground = true
         } else if let buttonImage = keyCap.unescaped.buttonImage {
-            // For iOS 15+, Apple handles this internally.
-            if #unavailable(iOS 15), keyCap == .keyboardType(.emojis) && traitCollection.userInterfaceStyle == .dark {
-                // Special handling for emoji icon. We use different symbols in light/dark mode.
-                normalImage = ButtonImage.emojiKeyboardDark
-            } else {
-                normalImage = buttonImage
-            }
+            normalImage = buttonImage
             highlightedImage = keyCap == .backspace ? ButtonImage.backspaceFilled : buttonImage
             // imageView?.contentMode = .scaleAspectFit
             setHighlightedBackground = true
@@ -257,7 +254,7 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
                 self.swipeDownHintLayer = swipeDownHintLayer
             }
             // Shrink edge insets to avoid swipeDownHintLayer and titleLabel overlapping each other.
-            contentEdgeInsets = isPadTopRowButton ? Self.padTopRowButtonEdgeInsets : Self.morphingKeyEdgeInsets
+            keyContentEdgeInsets = isPadTopRowButton ? Self.padTopRowButtonEdgeInsets : Self.morphingKeyEdgeInsets
             
             if isPadTopRowButton {
                 titleLabelFontSize = Self.padTopRowButtonFontSize * orientationalFontRatio
@@ -282,14 +279,14 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         if self is KeypadButton {
             switch keyCap {
             case .jyutPingSegmentational(.initialFinal, _, _):
-                contentEdgeInsets = .zero
-                titleEdgeInsets = .zero
+                keyContentEdgeInsets = .zero
+                keyTitleEdgeInsets = .zero
                 layer.cornerRadius = layoutConstants.ref.segmentationalLayoutButtonGap
                 titleLabelFontSize = KeyHintLayer.fontSizePerHeight * layoutConstants.ref.segmentationalLayoutTextHeight
                 titleLabel?.font = .systemFont(ofSize: titleLabelFontSize)
             case .jyutPingSegmentational(.onsetNucleusCoda, _, _):
-                contentEdgeInsets = .zero
-                titleEdgeInsets = .zero
+                keyContentEdgeInsets = .zero
+                keyTitleEdgeInsets = .zero
                 layer.cornerRadius *= 0.75
             case .character, .stroke:
                 titleLabelFontSize = Self.keypadButtonFontSize * orientationalFontRatio
@@ -350,8 +347,6 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         super.traitCollectionDidChange(previousTraitCollection)
         layer.shadowColor = ButtonColor.keyShadowColor.resolvedColor(with: traitCollection).cgColor
         
-        if keyCap == .keyboardType(.emojis) { setupView() }
-        
         [leftKeyHintLayer, rightKeyHintLayer, bottomKeyHintLayer].compactMap({ $0 }).forEach { keyHintLayer in
             keyHintLayer.foregroundColor = keyCap.buttonHintFgColor.resolvedColor(with: traitCollection).cgColor
         }
@@ -383,20 +378,44 @@ class KeyView: HighlightableButton, CAAnimationDelegate {
         if let swipeDownHintLayer = swipeDownHintLayer {
             if let keyboardState = keyboardState,
                keyboardState.keyboardIdiom.keyboardViewLayout.isSwipeDownKeyShiftMorphing(keyCap: keyCap) {
-                let yOffset = (1 - swipeDownPercentage) * contentEdgeInsets.top + swipeDownPercentage * bounds.height / 4
+                let yOffset = (1 - swipeDownPercentage) * keyContentEdgeInsets.top + swipeDownPercentage * bounds.height / 4
                 layout(textLayer: swipeDownHintLayer, centeredWithYOffset: yOffset)
             } else {
                 let swipeDownHintLayerHeight = (0.3 + swipeDownPercentage * 0.2) * bounds.height
                 
                 let fullySwipedDownYOffset = (bounds.height - swipeDownHintLayerHeight) / 2
-                let yOffset = (1 - swipeDownPercentage) * contentEdgeInsets.top + swipeDownPercentage * fullySwipedDownYOffset
+                let yOffset = (1 - swipeDownPercentage) * keyContentEdgeInsets.top + swipeDownPercentage * fullySwipedDownYOffset
                 
                 layout(textLayer: swipeDownHintLayer, centeredWithYOffset: yOffset, height: swipeDownHintLayerHeight)
             }
         }
         
         super.layoutSubviews()
+        let contentRect = bounds.inset(by: keyContentEdgeInsets)
+        if let titleLabel = titleLabel {
+            layoutContentView(titleLabel, in: contentRect.inset(by: keyTitleEdgeInsets))
+        }
+        if let imageView = imageView {
+            layoutContentView(imageView, in: contentRect)
+        }
         layoutPopupView()
+    }
+    
+    private func layoutContentView(_ view: UIView, in rect: CGRect) {
+        let width = min(view.frame.width, rect.width)
+        let height = min(view.frame.height, rect.height)
+        var x, y: CGFloat
+        switch contentHorizontalAlignment {
+        case .left, .leading: x = rect.minX
+        case .right, .trailing: x = rect.maxX - width
+        default: x = rect.minX + (rect.width - width) / 2
+        }
+        switch contentVerticalAlignment {
+        case .top: y = rect.minY
+        case .bottom: y = rect.maxY - height
+        default: y = rect.minY + (rect.height - height) / 2
+        }
+        view.frame = CGRect(x: x, y: y, width: width, height: height)
     }
     
     override func display(_ layer: CALayer) {
