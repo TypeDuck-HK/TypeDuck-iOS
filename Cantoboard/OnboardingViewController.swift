@@ -217,6 +217,9 @@ class OnboardingViewController: UIViewController, UIScrollViewDelegate {
         
         pagesScrollView = UIScrollView()
         pagesScrollView.translatesAutoresizingMaskIntoConstraints = false
+        if #available(iOS 26.0, *) {
+            pagesScrollView.topEdgeEffect.isHidden = true
+        }
         pagesScrollView.isPagingEnabled = true
         pagesScrollView.showsHorizontalScrollIndicator = false
         pagesScrollView.showsVerticalScrollIndicator = false

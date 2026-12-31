@@ -28,7 +28,6 @@ class KeyPopupView: UIView {
     private var direction: PopupDirection = .middle
     private var labels: [UILabel] = []
     private var hintLayers: [KeyHintLayer] = []
-    private var collectionView: UICollectionView?
     private(set) var leftAnchorX: CGFloat = 0
     private var defaultKeyCapIndex = 0
     private var highlightedLabelIndex: Int?
