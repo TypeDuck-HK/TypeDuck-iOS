@@ -277,7 +277,7 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
         case .shift(.uppercased): return ButtonImage.shiftFilled
         case .shift(.capsLocked): return ButtonImage.capLockFilled
         case .dismissKeyboard: return ButtonImage.dismissKeyboard
-        case .keyboardType(.emojis): return ButtonImage.emojiKeyboardLight
+        case .keyboardType(.emojis): return ButtonImage.emojiKeyboard
         case .moveCursorBackward: return ButtonImage.moveCursorBackward
         case .moveCursorForward: return ButtonImage.moveCursorForward
         default: return nil
@@ -866,8 +866,7 @@ class ButtonImage {
     static let shift = imageAssets("shift")
     static let shiftFilled = imageAssets("shift.fill")
     static let capLockFilled = imageAssets("capslock.fill")
-    static let emojiKeyboardLight = imageAssets("face.smiling")
-    static let emojiKeyboardDark = imageAssets("face.smiling.fill")
+    static let emojiKeyboard = imageAssets("face.smiling")
     static let moveCursorBackward = imageAssets("arrowtriangle.backward.fill")
     static let moveCursorForward = imageAssets("arrowtriangle.forward.fill")
     static let paneCollapseButtonImage = imageAssets("chevron.up")
