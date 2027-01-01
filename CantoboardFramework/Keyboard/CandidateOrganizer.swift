@@ -752,11 +752,13 @@ class CandidateOrganizer {
               let rimeRawInput = inputController.inputEngine.rimeRawInput else { return nil }
         let isInitialFinal = inputController.inputEngine.rimeSchema == .jyutpingInitialFinal
         let text = rimeRawInput.text
-        var index = text.index(at: rimeRawInput.caretIndex)
-        while let i = index {
-            let prevUnit = text.segmentIndex(before: i).flatMap { text[safe: $0] }
-            let currUnit = text[safe: i]
-            let nextUnit = text.segmentIndex(after: i).flatMap { text[safe: $0] }
+        var index = text.index(at: rimeRawInput.caretIndex).flatMap(text.segmentIndex(before:))
+        while let currIndex = index {
+            let prevIndex = text.segmentIndex(before: currIndex)
+            let nextIndex = text.segmentIndex(after: currIndex)
+            let prevUnit = prevIndex.flatMap { text[safe: $0] }
+            let currUnit = text[safe: currIndex]
+            let nextUnit = nextIndex.flatMap { text[safe: $0] }
             switch currUnit {
             case "7", "9": // nucleus or final
                 if prevUnit?.isEnglishLetter == true {
@@ -784,15 +786,15 @@ class CandidateOrganizer {
                     // Nothing or only tone follows the wildcard initial. Show a nucleus or final missing hint specific for wildcard initial.
                     return isInitialFinal ? LocalizedStrings.noCandidateHint_wildcardFinalMissing : LocalizedStrings.noCandidateHint_wildcardNucleusMissing
                 }
-            default:
-                if text[..<i].hasSuffix("X7X08X0"), nextUnit.map({ "1"..."6" ~= $0 }) != true {
-                    // Disallow the case where where onset, nucleus coda and tone are all not specified.
-                    return LocalizedStrings.noCandidateHint_underspecification
-                } else {
-                    // Candidates should be available for orphan initial or tone. No hint is necessary.
-                }
+            default: ()
             }
-            index = text.segmentIndex(before: i)
+            if let nextIndex = nextIndex, text[..<nextIndex].hasSuffix("X7X08X0"), nextUnit.map({ "1"..."6" ~= $0 }) != true {
+                // Disallow the case where where onset, nucleus coda and tone are all not specified.
+                return LocalizedStrings.noCandidateHint_underspecification
+            } else {
+                // Candidates should be available for orphan initial or tone. No hint is necessary.
+            }
+            index = prevIndex
         }
         return nil
     }
